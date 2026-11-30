@@ -25,7 +25,7 @@ All CSS and JavaScript is embedded in `index.html`; the portrait lives in `asset
 .
 ├── index.html
 ├── assets/
-│   ├── yousuf-headshot.jpg   (hero photo — falls back to yousuf-ibrahim.jpg if missing)
+│   ├── yousuf-headshot.jpg   (hero photo)
 │   └── yousuf-ibrahim.jpg
 ├── LICENSE
 ├── README.md
