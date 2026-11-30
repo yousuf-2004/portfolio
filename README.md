@@ -1,6 +1,6 @@
 # Yousuf Ibrahim Portfolio
 
-A personal portfolio website built as a single-page HTML resume/portfolio, designed with a clean editorial aesthetic and a Codeforces-style contest layout.
+A personal portfolio website for Yousuf Ibrahim, a software engineer and competitive programmer. It's a fast, dependency-free single page with smooth scroll animations, light/dark mode and a fully responsive layout.
 
 ## Overview
 
@@ -11,13 +11,21 @@ This project showcases:
 - Skills and competitive programming profile
 - Contact details and resume link
 
-The site is fully contained in a single `index.html` file with embedded CSS and JavaScript.
+Highlights:
+- Scroll-reveal animations, animated counters, typing effect and an animated rating chart
+- Light/dark theme toggle (remembers your choice, follows the system by default)
+- Respects `prefers-reduced-motion`
+- Responsive from phones to wide desktops, with a mobile menu
+
+All CSS and JavaScript is embedded in `index.html`; the portrait lives in `assets/`.
 
 ## Project Structure
 
 ```text
 .
 ├── index.html
+├── assets/
+│   └── yousuf-ibrahim.jpg
 ├── LICENSE
 ├── README.md
 └── .gitignore (if present in your repository)
@@ -52,7 +60,7 @@ Edit `index.html` to update:
 - Education and experience
 - Projects and links
 - Contact information
-- Resume download file reference
+- Resume: add `Yousuf_Ibrahim_Resume.pdf` to the project root and the "Résumé" buttons appear automatically
 
 ## Deployment
 
