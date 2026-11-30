@@ -1,6 +1,6 @@
 # Yousuf Ibrahim Portfolio
 
-A personal portfolio website for Yousuf Ibrahim, a software engineer and competitive programmer. It's a fast, dependency-free single page with smooth scroll animations, light/dark mode and a fully responsive layout.
+A personal portfolio website for Yousuf Ibrahim, a software engineer and competitive programmer. It's a fast, dependency-free single page with a cyberpunk "hacker HUD" design, a boot sequence, glitch and decrypt effects, and a fully responsive layout.
 
 ## Overview
 
@@ -13,7 +13,7 @@ This project showcases:
 
 Highlights:
 - Scroll-reveal animations, animated counters, typing effect and an animated rating chart
-- Light/dark theme toggle (remembers your choice, follows the system by default)
+- Animated network-node background, scanlines and terminal-style sections
 - Respects `prefers-reduced-motion`
 - Responsive from phones to wide desktops, with a mobile menu
 
@@ -25,6 +25,7 @@ All CSS and JavaScript is embedded in `index.html`; the portrait lives in `asset
 .
 ├── index.html
 ├── assets/
+│   ├── yousuf-headshot.jpg   (hero photo — falls back to yousuf-ibrahim.jpg if missing)
 │   └── yousuf-ibrahim.jpg
 ├── LICENSE
 ├── README.md
