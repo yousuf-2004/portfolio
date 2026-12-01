@@ -84,5 +84,5 @@ Yousuf Ibrahim
 ## Contact
 
 - Email: yousufibrahim8710@gmail.com
-- GitHub: https://github.com/yousuf-2004
+- GitHub: https://github.com/yousuf-ibrahim
 - LinkedIn: https://www.linkedin.com/in/yousufibrahim-175735231
