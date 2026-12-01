@@ -1,20 +1,20 @@
 # Yousuf Ibrahim Portfolio
 
-A personal portfolio website for Yousuf Ibrahim, a software engineer and competitive programmer. It's a fast, dependency-free single page with a cyberpunk "hacker HUD" design, a boot sequence, glitch and decrypt effects, and a fully responsive layout.
+A personal portfolio website for Yousuf Ibrahim, a software engineer and competitive programmer. It's a fast, dependency-free single page in an editorial "Monolith" style: an orange-and-milk palette balanced 60/30/10, sections laid out like layers of rock, and a light/dark toggle.
 
 ## Overview
 
 This project showcases:
 - Personal introduction and background
-- Education and experience sections
-- Project highlights
-- Skills and competitive programming profile
-- Contact details and resume link
+- Toolkit, projects and competitive programming record
+- Live chess ratings from Chess.com and Lichess
+- Leadership timeline, education, contact details and resume link
 
-Highlights:
-- Scroll-reveal animations, animated counters, typing effect and an animated rating chart
-- Animated network-node background, scanlines and terminal-style sections
-- Respects `prefers-reduced-motion`
+Design:
+- **Palette (60/30/10):** milk `#FBF6EC` as the dominant surface, warm ink `#231A14` as the secondary, and orange `#F26B1D` only as the accent. Dark mode swaps the first two.
+- **Type:** Moara for display and Athelas for text, with Playfair Display and Crimson Pro from Google Fonts as stand-ins where those fonts are not installed. To serve the real fonts, add licensed `.woff2` files with `@font-face` rules named `Moara` and `Athelas`.
+- Light/dark toggle that remembers the visitor's choice and follows the system setting by default
+- Scroll reveals and count-up numbers that respect `prefers-reduced-motion`
 - Responsive from phones to wide desktops, with a mobile menu
 
 All CSS and JavaScript is embedded in `index.html`; the portrait lives in `assets/`.

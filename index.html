@@ -6,468 +6,257 @@
 <title>Yousuf Ibrahim — Software Engineer & Competitive Programmer</title>
 <meta name="description" content="Yousuf Ibrahim — Computer Science undergrad from Chattogram, Bangladesh. Full-stack developer (React + Go) and competitive programmer with 2000+ problems solved across online judges. Open to Software Engineer roles.">
 <meta name="author" content="Yousuf Ibrahim">
-<meta name="theme-color" content="#0d0805">
+<meta name="theme-color" content="#FBF6EC">
 <meta property="og:title" content="Yousuf Ibrahim — Software Engineer">
 <meta property="og:description" content="Full-stack developer (React + Go) and competitive programmer with 2000+ problems solved across online judges.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/yousuf-ibrahim.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d0805'/%3E%3Cpath d='M8 30V8h22M70 8h22v22M92 70v22H70M30 92H8V70' stroke='%23e27d38' stroke-width='6' fill='none'/%3E%3Ctext x='50' y='63' font-size='36' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23e27d38'%3EYI%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&family=Syncopate:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23231A14'/%3E%3Ccircle cx='50' cy='50' r='34' fill='%23F26B1D'/%3E%3Crect x='10' y='60' width='80' height='5' fill='%23231A14'/%3E%3Crect x='10' y='71' width='80' height='7' fill='%23231A14'/%3E%3C/svg%3E">
 <script>
   (function () {
     var t;
     try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
+  /* ============================================================
+     Palette: Orange & Milk, balanced 60 / 30 / 10
+       60% main surface   (light: milk  · dark: night)
+       30% alt surface    (light: ink   · dark: milk)
+       10% orange accent  (buttons, sun, symbols, highlights)
+     Type: Moara (display) + Athelas (text); Playfair Display and
+     Crimson Pro stand in where those fonts are not installed.
+     ============================================================ */
   :root {
-    /* Desert palette: shadow browns, sand and bone neutrals, burnt spice accent, cool blue contrast */
-    --bg: #0d0805;
-    --panel: rgba(28, 18, 12, .80);
-    --panel-solid: #1c120c;
-    --line: rgba(226, 125, 56, .16);
-    --line-strong: rgba(226, 125, 56, .45);
-    --bright: #f6ead3;
-    --text: #e9dcc4;
-    --dim: #b09a7e;
-    --faint: #6f5b47;
-    --cyan: #e27d38;
-    --magenta: #6fb6e8;
-    --yellow: #f0c27a;
-    --green: #e27d38;
-    --red: #b8432a;
-    --sand: #d7a86e;
-    --on-accent: #120b07;
-    --nav-bg: rgba(13,8,5,.78);
-    --chip-bg: rgba(20,12,8,.92);
-    --panel-hover: rgba(40, 26, 17, .92);
-    --term-bg: #120b07;
-    --scroll-thumb: #3a2618;
-    --sky: linear-gradient(180deg, #0b0706 0%, #160c07 40%, #2b150a 72%, #3a1b0b 100%);
-    --sky-glow: rgba(226,125,56,.20);
-    --vignette: rgba(10,5,2,.8);
-    --grain: .09;
-    --name-grad: linear-gradient(180deg, #fff4de 0%, #f0cf9c 38%, #d98b4a 70%, #9a5328 100%);
-    --name-shadow: rgba(0,0,0,.75);
-    --btn-grad: linear-gradient(180deg, #f09a52, #d06a26);
-    --photo-filter: grayscale(.85) sepia(.6) saturate(1.3) contrast(1.1) brightness(.82);
-    --draw-bar: #8b7457;
-    --display: "Syncopate", "Oswald", sans-serif;
-    --head: "Oswald", "Share Tech Mono", sans-serif;
-    --mono: "Share Tech Mono", ui-monospace, monospace;
-    --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-    --cut: 14px;
-    color-scheme: dark;
-  }
-  :root[data-theme="light"] {
-    --bg: #efe2cb;
-    --panel: rgba(252, 246, 235, .84);
-    --panel-solid: #fbf4e6;
-    --line: rgba(150, 72, 22, .18);
-    --line-strong: rgba(150, 72, 22, .45);
-    --bright: #26150a;
-    --text: #382416;
-    --dim: #5f4733;
-    --faint: #94785b;
-    --cyan: #a3470f;
-    --magenta: #24618f;
-    --yellow: #8f5a0c;
-    --green: #a3470f;
-    --red: #a3361f;
-    --on-accent: #fff8ec;
-    --nav-bg: rgba(246,236,218,.82);
-    --chip-bg: rgba(252,246,235,.95);
-    --panel-hover: rgba(255, 250, 241, .96);
-    --term-bg: #fbf4e6;
-    --scroll-thumb: #d2b48c;
-    --sky: linear-gradient(180deg, #f7ecd8 0%, #f3e0c2 50%, #ecd0a6 100%);
-    --sky-glow: rgba(255,214,150,.45);
-    --vignette: rgba(140,80,30,.16);
-    --grain: .05;
-    --name-grad: linear-gradient(180deg, #3d1f0c 0%, #6e3412 45%, #a3470f 100%);
-    --name-shadow: rgba(160,90,40,.18);
-    --btn-grad: linear-gradient(180deg, #c0612a, #9c4310);
-    --photo-filter: grayscale(.7) sepia(.45) saturate(1.2) contrast(1.05) brightness(.97);
-    --draw-bar: #c4ab88;
+    --orange: #F26B1D;
+    --on-orange: #231A14;
+    --display: Moara, "Playfair Display", Georgia, serif;
+    --text: Athelas, "Crimson Pro", Georgia, serif;
+    --wrap: 1240px;
+    --gutter: clamp(20px, 4vw, 48px);
+
+    /* light theme */
+    --main-bg: #FBF6EC;  --main-raised: #F3E9D8;  --main-fg: #231A14;  --main-muted: #5A4A3E;  --main-line: rgba(35,26,20,.2);   --main-acc: #B8440A;
+    --alt-bg:  #231A14;  --alt-raised:  #33261D;  --alt-fg:  #FBF6EC;  --alt-muted:  #D9CFC0;  --alt-line:  rgba(251,246,236,.18); --alt-acc:  #F5853F;
     color-scheme: light;
   }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root[data-theme="dark"] {
+    --main-bg: #1C1612;  --main-raised: #28201A;  --main-fg: #FBF6EC;  --main-muted: #B9AD9C;  --main-line: rgba(251,246,236,.16); --main-acc: #F5853F;
+    --alt-bg:  #FBF6EC;  --alt-raised:  #F3E9D8;  --alt-fg:  #231A14;  --alt-muted:  #5A4A3E;  --alt-line:  rgba(35,26,20,.2);    --alt-acc:  #B8440A;
+    color-scheme: dark;
+  }
+
+  /* Every section is either a main (60%) or an alt (30%) surface */
+  .s-main { --surf: var(--main-bg); --raised: var(--main-raised); --fg: var(--main-fg); --muted: var(--main-muted); --line: var(--main-line); --acc: var(--main-acc); }
+  .s-alt  { --surf: var(--alt-bg);  --raised: var(--alt-raised);  --fg: var(--alt-fg);  --muted: var(--alt-muted);  --line: var(--alt-line);  --acc: var(--alt-acc); }
+  .s-main, .s-alt { background: var(--surf); color: var(--fg); }
+
+  *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  :root[data-theme="light"] .rating-num, :root[data-theme="light"] .chess-card .cv { text-shadow: none; }
-  :root[data-theme="light"] .panel { box-shadow: 0 10px 30px rgba(120,70,30,.08); }
-  :root[data-theme="light"] .frame::after, :root[data-theme="light"] .about-photo::after { opacity: .4; }
-  .theme-btn .i-sun { display: none; }
-  :root[data-theme="light"] .theme-btn .i-sun { display: block; }
-  :root[data-theme="light"] .theme-btn .i-moon { display: none; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; overflow-x: clip; background: var(--bg); }
-  body {
-    background: transparent; color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65;
-    -webkit-font-smoothing: antialiased; overflow-x: clip;
-  }
-  body.booting { overflow: hidden; }
-  a { color: inherit; text-decoration: none; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--main-bg); }
+  body { margin: 0; font-family: var(--text); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   img { max-width: 100%; display: block; }
-  ::selection { background: var(--cyan); color: var(--on-accent); }
-  ::-webkit-scrollbar { width: 10px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border: 2px solid var(--bg); }
-  ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
-  :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
-  h1, h2, h3 { font-family: var(--head); font-weight: 700; letter-spacing: .04em; line-height: 1.1; text-transform: uppercase; }
-  .mono { font-family: var(--mono); }
-  .icon { width: 1.15em; height: 1.15em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; position: relative; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; line-height: 1.05; letter-spacing: -.01em; }
+  ::selection { background: var(--orange); color: var(--on-orange); }
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+  .label { font-family: var(--text); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  .icon { width: 1.1em; height: 1.1em; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .glyph { width: 52px; height: 52px; display: block; }
+  .glyph .o { stroke: var(--fg); fill: none; stroke-width: 2; }
+  .glyph .f { fill: var(--orange); }
 
-  /* ---------- Background layers ---------- */
-  #net { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; }
-  .bg-grid {
-    position: fixed; inset: 0; z-index: -3; pointer-events: none;
-    background:
-      radial-gradient(ellipse 90% 55% at 70% 78%, var(--sky-glow), transparent 70%),
-      radial-gradient(ellipse 60% 40% at 15% 10%, rgba(111,182,232,.05), transparent 70%),
-      var(--sky);
-  }
-  .scanlines {
-    position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: var(--grain); mix-blend-mode: overlay;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: grain 1.2s steps(4) infinite;
-  }
-  .vignette { position: fixed; inset: 0; z-index: 89; pointer-events: none; box-shadow: inset 0 0 200px var(--vignette); }
-  @keyframes grain { 0% { transform: translate(0,0); } 25% { transform: translate(-3%,2%); } 50% { transform: translate(2%,-3%); } 75% { transform: translate(-2%,-1%); } 100% { transform: translate(0,0); } }
-
-  /* ---------- Boot screen ---------- */
-  .boot {
-    position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center;
-    font-family: var(--mono); color: var(--cyan); padding: 24px; transition: opacity .5s ease, visibility .5s;
-  }
-  .boot.done { opacity: 0; visibility: hidden; }
-  .boot-box { width: min(620px, 100%); }
-  .boot-log { min-height: 220px; font-size: 15px; line-height: 1.9; white-space: pre-wrap; }
-  .boot-log .ok { color: var(--green); }
-  .boot-log .warn { color: var(--magenta); }
-  .boot-bar { height: 4px; background: rgba(226,125,56,.12); margin-top: 18px; overflow: hidden; }
-  .boot-bar span { display: block; height: 100%; width: 0; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); transition: width .25s linear; }
-  .boot-skip { margin-top: 18px; font-size: 12px; color: var(--faint); background: none; border: 0; cursor: pointer; font-family: inherit; }
-  .boot-skip:hover { color: var(--cyan); }
-
-  /* ---------- HUD primitives ---------- */
-  .panel {
-    position: relative; background: var(--panel); border: 1px solid var(--line);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
-    padding: 26px; transition: border-color .3s, transform .3s, background .3s;
-  }
-  .panel::before, .panel::after {
-    content: ""; position: absolute; width: 18px; height: 18px; border-color: var(--cyan); border-style: solid; opacity: .8; pointer-events: none;
-  }
-  .panel::before { top: 0; right: 0; border-width: 2px 2px 0 0; }
-  .panel::after { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
-  .panel.hover:hover { border-color: var(--line-strong); transform: translateY(-4px); background: var(--panel-hover); }
-  .tag { font-family: var(--mono); font-size: 12.5px; color: var(--cyan); letter-spacing: .1em; text-transform: uppercase; }
-  .tag.mg { color: var(--magenta); }
-  .dim { color: var(--dim); }
-  .hl { color: var(--cyan); }
-  .hl-m { color: var(--magenta); }
-
+  /* Buttons: square-cut, Monolith style */
   .btn {
-    --c: var(--cyan);
-    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    padding: 13px 24px; font-family: var(--mono); font-size: 14.5px; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--c); background: transparent; border: 1px solid var(--c); cursor: pointer;
-    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-    transition: color .2s, background .2s, box-shadow .2s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px;
+    font-family: var(--text); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+    border: 1.5px solid var(--fg); color: var(--fg); background: transparent; cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s, transform .2s;
   }
-  .btn:hover { background: var(--c); color: var(--on-accent); box-shadow: 0 0 30px rgba(226,125,56,.4); }
-  .btn.solid { background: var(--btn-grad); color: var(--on-accent); }
-  .btn.solid:hover { background: transparent; color: var(--c); }
-  .btn.mg { --c: var(--magenta); }
-  .btn-sm { padding: 9px 16px; font-size: 13px; }
-  @keyframes btn-glitch { 33% { transform: translate(-2px, 1px); } 66% { transform: translate(2px, -1px); } }
-  .chip {
-    display: inline-block; padding: 5px 11px; font-family: var(--mono); font-size: 13px; color: var(--text);
-    border: 1px solid var(--line); background: rgba(226,125,56,.04); transition: border-color .2s, color .2s, background .2s;
-  }
-  .chip::before { content: "["; color: var(--faint); margin-right: 3px; }
-  .chip::after { content: "]"; color: var(--faint); margin-left: 3px; }
-  .chip:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(226,125,56,.1); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .blink { animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); animation: blink 1.4s steps(1) infinite; }
+  .btn:hover { background: var(--fg); color: var(--surf); }
+  .btn.primary { background: var(--orange); border-color: var(--orange); color: var(--on-orange); }
+  .btn.primary:hover { background: transparent; color: var(--fg); border-color: var(--fg); }
+  .btn.sm { min-height: 44px; padding: 0 18px; font-size: 14px; }
+  .icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; border: 1.5px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; transition: border-color .2s, background .2s; }
+  .icon-btn:hover { border-color: var(--fg); }
 
-  /* ---------- Nav ---------- */
-  .nav { position: sticky; top: 0; z-index: 50; background: var(--nav-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  /* ---------- Header ---------- */
+  .nav { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid transparent; transition: border-color .3s; }
   .nav.scrolled { border-color: var(--line); }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 16px; }
-  .logo { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 16px; }
-  .logo-mark { position: relative; width: 38px; height: 38px; display: grid; place-items: center; color: var(--cyan); font-weight: 700; font-family: var(--head); font-size: 17px; }
-  .logo-mark::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--cyan); clip-path: polygon(0 0, 35% 0, 35% 2px, 65% 2px, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% calc(100% - 2px), 35% calc(100% - 2px), 35% 100%, 0 100%); }
-  .logo:hover .logo-mark { text-shadow: 0 0 14px var(--cyan); }
-  .nav-links { display: flex; gap: 2px; list-style: none; }
-  .nav-links a { display: block; padding: 8px 12px; font-family: var(--mono); font-size: 14px; color: var(--dim); transition: color .2s; }
-  .nav-links a::before { content: "/"; color: var(--faint); margin-right: 2px; transition: color .2s; }
-  .nav-links a:hover, .nav-links a.active { color: var(--cyan); }
-  .nav-links a.active::before { color: var(--magenta); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 22px; text-decoration: none; white-space: nowrap; }
+  .nav-links { display: flex; gap: 4px 22px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { text-decoration: none; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 10px 0; display: block; border-bottom: 1.5px solid transparent; }
+  .nav-links a:hover, .nav-links a.active { color: var(--fg); border-color: var(--orange); }
   .nav-actions { display: flex; gap: 10px; align-items: center; }
-  .icon-btn { width: 40px; height: 40px; display: grid; place-items: center; background: transparent; border: 1px solid var(--line); color: var(--text); cursor: pointer; transition: color .2s, border-color .2s, box-shadow .2s; }
-  .icon-btn:hover { color: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 14px rgba(226,125,56,.35); }
+  .theme-btn .i-sun { display: none; }
+  :root[data-theme="dark"] .theme-btn .i-sun { display: block; }
+  :root[data-theme="dark"] .theme-btn .i-moon { display: none; }
   .menu-btn { display: none; }
-  @media (max-width: 940px) {
-    .menu-btn { display: grid; }
+  @media (max-width: 960px) {
+    .menu-btn { display: inline-grid; }
+    .nav-cta { display: none; }
     .nav-links {
-      position: absolute; top: 66px; left: 16px; right: 16px; flex-direction: column; padding: 10px;
-      background: var(--panel-solid); border: 1px solid var(--line-strong);
-      opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .2s, transform .2s;
+      position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; padding: 8px var(--gutter) 18px;
+      background: var(--surf); border-bottom: 1px solid var(--line);
+      opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s, transform .2s;
     }
     .nav-links.open { opacity: 1; transform: none; pointer-events: auto; }
-    .nav-links a { padding: 12px 14px; }
-    .nav-cta { display: none; }
+    .nav-links a { padding: 12px 0; }
   }
 
   /* ---------- Hero ---------- */
-  .hero { padding: 70px 0 90px; }
-  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
-  .signal { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; color: var(--green); border: 1px solid rgba(226,125,56,.35); padding: 6px 14px; background: rgba(226,125,56,.05); }
-  .hero .pre { font-family: var(--mono); color: var(--dim); margin-top: 26px; font-size: 15px; }
-  .glitch {
-    position: relative; display: inline-block; font-family: var(--display); font-size: clamp(34px, 6.4vw, 78px); line-height: 1.08; margin: 10px 0 18px; letter-spacing: .1em;
-    background: var(--name-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--bright);
-    filter: drop-shadow(0 8px 24px var(--name-shadow));
-  }
-  .glitch::before, .glitch::after { content: none; }
-  .glitch::before { color: var(--magenta); animation: glitch-a 3.2s infinite steps(1); clip-path: inset(0 0 0 0); }
-  .glitch::after { color: var(--cyan); animation: glitch-b 2.7s infinite steps(1); clip-path: inset(0 0 0 0); }
-  @keyframes glitch-a {
-    0%, 86%, 100% { transform: none; clip-path: inset(100% 0 0 0); }
-    87% { transform: translate(-4px, 1px); clip-path: inset(10% 0 62% 0); }
-    90% { transform: translate(4px, -1px); clip-path: inset(55% 0 20% 0); }
-    93% { transform: translate(-2px, 0); clip-path: inset(30% 0 45% 0); }
-  }
-  @keyframes glitch-b {
-    0%, 80%, 100% { transform: none; clip-path: inset(100% 0 0 0); }
-    81% { transform: translate(3px, 0); clip-path: inset(70% 0 5% 0); }
-    84% { transform: translate(-3px, 1px); clip-path: inset(5% 0 75% 0); }
-    87% { transform: translate(2px, -1px); clip-path: inset(40% 0 38% 0); }
-  }
-  .typed { font-family: var(--mono); font-size: clamp(16px, 2.2vw, 21px); color: var(--cyan); min-height: 1.6em; }
-  .typed .caret { display: inline-block; width: 10px; height: 1.05em; background: var(--cyan); vertical-align: -3px; margin-left: 3px; animation: blink 1s steps(1) infinite; }
-  .hero-lead { font-size: 17.5px; color: var(--dim); max-width: 56ch; margin: 22px 0 32px; }
-  .hero-lead strong { color: var(--text); font-weight: 600; }
-  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
-  .socials { display: flex; gap: 10px; margin-top: 30px; align-items: center; }
-  .socials .label { font-family: var(--mono); font-size: 12.5px; color: var(--faint); margin-right: 6px; }
+  .hero-grid { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: clamp(36px, 6vw, 80px); }
+  .hero-text { flex: 999 1 520px; min-width: 0; }
+  .hero h1 { font-size: clamp(58px, 10vw, 136px); line-height: .92; margin-top: 22px; }
+  .hero h1 .acc { color: var(--acc); font-style: italic; }
+  .lead { font-size: clamp(19px, 1.9vw, 23px); line-height: 1.5; max-width: 40ch; margin: 30px 0 0; color: var(--muted); }
+  .lead strong { color: var(--fg); font-weight: 600; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .socials { display: flex; gap: 10px; margin-top: 28px; }
+  .sun { flex: 1 1 300px; max-width: 440px; margin: 0 auto; position: relative; aspect-ratio: 1 / 1; }
+  .sun svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sun .disc { fill: var(--orange); }
+  .sun .band { fill: var(--surf); }
+  .portrait { position: absolute; left: 22%; top: 12%; width: 56%; aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; overflow: hidden; border: 6px solid var(--surf); background: var(--raised); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.55) sepia(.25) saturate(1.2) contrast(1.05); }
+  .dunes { display: block; width: 100%; height: clamp(70px, 10vw, 150px); margin-top: -12px; }
+  .dunes .d1 { fill: var(--raised); }
+  .dunes .d2 { fill: var(--alt-bg); }
 
-  /* Target profile */
-  .target { position: relative; justify-self: center; width: min(100%, 400px); }
-  .frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line-strong); }
-  .frame img { width: 100%; height: 100%; object-fit: cover; filter: var(--photo-filter); transition: filter .6s; }
-  .target:hover .frame img { filter: grayscale(0) contrast(1.05) brightness(.95); }
-  .frame::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(226,125,56,.18), transparent 45%, rgba(40,16,6,.65)); mix-blend-mode: multiply; }
-  .frame::after { content: ""; position: absolute; inset: 0; z-index: 1; background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.18) 3px 4px); }
-  .scan { position: absolute; left: 0; right: 0; height: 70px; z-index: 2; background: linear-gradient(180deg, transparent, rgba(226,125,56,.25), transparent); border-bottom: 1px solid var(--cyan); animation: scan 3.8s ease-in-out infinite; }
-  @keyframes scan { 0% { top: -70px; } 100% { top: 100%; } }
-  .corner { position: absolute; width: 34px; height: 34px; border: 2px solid var(--cyan); z-index: 3; }
-  .corner.tl { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
-  .corner.tr { top: -8px; right: -8px; border-left: 0; border-bottom: 0; }
-  .corner.bl { bottom: -8px; left: -8px; border-right: 0; border-top: 0; }
-  .corner.br { bottom: -8px; right: -8px; border-left: 0; border-top: 0; }
-  .reticle { position: absolute; z-index: 3; left: 50%; top: 42%; width: 120px; height: 120px; transform: translate(-50%, -50%); border: 1px dashed rgba(111,182,232,.7); border-radius: 50%; animation: spin 14s linear infinite; }
-  .reticle::before, .reticle::after { content: ""; position: absolute; background: var(--magenta); }
-  .reticle::before { left: 50%; top: -10px; width: 1px; height: 18px; }
-  .reticle::after { top: 50%; left: -10px; height: 1px; width: 18px; }
-  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
-  .profile {
-    position: absolute; z-index: 4; right: -38px; bottom: -34px; width: 270px;
-    background: var(--chip-bg); border: 1px solid var(--line-strong); border-left: 3px solid var(--magenta);
-    padding: 14px 16px; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; box-shadow: 0 20px 40px rgba(0,0,0,.6);
-  }
-  .profile-title { display: flex; justify-content: space-between; color: var(--magenta); letter-spacing: .12em; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 6px; }
-  .profile dl { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; }
-  .profile dt { color: var(--faint); }
-  .profile dd { color: var(--text); text-align: right; }
-  .profile dd.ok { color: var(--green); }
-  .hud-chip { position: absolute; z-index: 4; left: -30px; top: 12%; font-family: var(--mono); font-size: 12px; background: var(--chip-bg); border: 1px solid var(--line-strong); padding: 8px 12px; color: var(--cyan); animation: float 5s ease-in-out infinite; }
-  .hud-chip b { display: block; font-family: var(--head); font-size: 24px; color: var(--bright); line-height: 1.1; }
-  @keyframes float { 50% { transform: translateY(-8px); } }
-  @media (max-width: 940px) {
-    .hero { padding: 40px 0 80px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 70px; }
-    .hero-text { text-align: center; }
-    .hero-lead { margin-left: auto; margin-right: auto; }
-    .hero-ctas, .socials { justify-content: center; }
-    .target { width: min(80%, 330px); }
-    .profile { right: -24px; width: 240px; }
-    .hud-chip { left: -20px; }
-  }
+  /* ---------- Figures band (alt) ---------- */
+  .figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 26px 0 60px; }
+  .figure { padding: 6px 22px; border-left: 1px solid var(--line); }
+  .figure:first-child { border-left: 0; padding-left: 0; }
+  .figure .num { font-family: var(--display); font-weight: 700; font-size: clamp(46px, 6vw, 78px); line-height: 1; }
+  .figure .num small { font-size: .5em; color: var(--acc); }
+  .figure .label { margin-top: 10px; }
+  @media (max-width: 760px) { .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; } .figure:nth-child(3) { border-left: 0; padding-left: 0; } }
 
-  /* ---------- Stats ---------- */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .stat { text-align: left; padding: 22px 24px; }
-  .stat .k { font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .1em; text-transform: uppercase; }
-  .stat .v { font-family: var(--head); font-size: clamp(34px, 4.2vw, 46px); font-weight: 700; color: var(--bright); line-height: 1.15; }
-  .stat .v small { font-size: .5em; color: var(--cyan); margin-left: 4px; }
-  .stat .d { font-size: 14px; color: var(--dim); }
-  @media (max-width: 800px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  /* ---------- Strata (sections) ---------- */
+  .stratum { padding: clamp(64px, 8vw, 104px) 0; }
+  .stratum + .stratum.s-main { border-top: 1px solid var(--line); }
+  .split { display: flex; flex-wrap: wrap; gap: 48px; }
+  .side { flex: 1 1 260px; }
+  .side h2 { font-size: clamp(34px, 4vw, 50px); margin-top: 8px; }
+  .side .label { margin-top: 18px; }
+  .side p.note { margin: 14px 0 0; max-width: 32ch; color: var(--muted); }
+  .body { flex: 999 1 520px; min-width: 0; }
+  .body > p { margin: 0 0 18px; font-size: 20px; color: var(--muted); }
+  .body > p strong { color: var(--fg); font-weight: 600; }
 
-  /* ---------- Sections ---------- */
-  section.block { padding: 110px 0 0; }
-  .section-head { margin-bottom: 40px; max-width: 720px; }
-  .section-head .cmd { font-family: var(--mono); font-size: 14px; color: var(--dim); }
-  .section-head .cmd::before { content: "root@yi:~$ "; color: var(--green); }
-  .section-head h2 { font-family: var(--display); font-size: clamp(24px, 3.6vw, 40px); letter-spacing: .08em; line-height: 1.2; margin-top: 12px; color: var(--bright); }
-  .section-head h2 .num { color: var(--magenta); font-family: var(--mono); font-size: .45em; vertical-align: middle; margin-right: 12px; letter-spacing: 0; }
-  .section-head p { color: var(--dim); margin-top: 12px; font-size: 17px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 30px; }
+  .facts div { background: var(--raised); padding: 16px 18px; }
+  .facts dt { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 4px 0 0; font-weight: 600; }
 
-  .about-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 22px; }
-  .about-text p { color: var(--dim); font-size: 16.5px; }
-  .about-text p + p { margin-top: 14px; }
-  .about-text strong { color: var(--text); font-weight: 600; }
-  .facts { list-style: none; display: grid; gap: 14px; font-family: var(--mono); font-size: 14px; }
-  .facts li { display: grid; grid-template-columns: 110px 1fr; gap: 10px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
-  .facts li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .facts small { color: var(--faint); text-transform: uppercase; font-size: 12px; letter-spacing: .08em; padding-top: 2px; }
-  .about-photo { position: relative; margin-bottom: 20px; border: 1px solid var(--line-strong); overflow: hidden; }
-  .about-photo img { width: 100%; height: 220px; object-fit: cover; object-position: center 30%; filter: grayscale(.6) contrast(1.1) brightness(.85); transition: filter .5s, transform .6s; }
-  .about-photo:hover img { filter: none; transform: scale(1.03); }
-  .about-photo::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.18) 3px 4px); pointer-events: none; }
-  .about-photo figcaption { position: absolute; left: 0; bottom: 0; z-index: 1; padding: 4px 10px; font-family: var(--mono); font-size: 11.5px; color: var(--cyan); background: var(--chip-bg); }
-  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+  .kit { margin: 0; border-top: 1.5px solid var(--fg); }
+  .kit div { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .kit div:last-child { border-bottom: 0; }
+  .kit dt { flex: 0 0 150px; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .kit dd { margin: 0; flex: 1 1 300px; font-weight: 600; font-size: 20px; }
 
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
-  .module-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-  .module-head h3 { font-size: 21px; color: var(--bright); display: flex; gap: 10px; align-items: center; }
-  .module-head h3 .icon { color: var(--cyan); }
-  .module-head .mono { font-size: 11.5px; color: var(--faint); }
+  /* Work */
+  .work { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 40px; }
+  .card { background: var(--raised); padding: clamp(26px, 3.4vw, 44px); display: flex; flex-direction: column; }
+  .card.feature { flex: 999 1 540px; min-width: 0; background: var(--alt-bg); color: var(--alt-fg); --fg: var(--alt-fg); --muted: var(--alt-muted); --line: var(--alt-line); --acc: var(--alt-acc); --surf: var(--alt-bg); }
+  .card.small { flex: 1 1 300px; }
+  .card h3 { font-size: clamp(34px, 4vw, 54px); margin-top: 12px; }
+  .card.small h3 { font-size: 30px; }
+  .card p { margin: 14px 0 0; color: var(--muted); }
+  .card .big { font-family: var(--display); font-weight: 700; font-size: 64px; line-height: 1; color: var(--acc); margin-top: 16px; }
+  .points { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .points li { border-top: 1px solid var(--line); padding: 14px 0; color: var(--muted); }
+  @media (max-width: 640px) { .points { grid-template-columns: 1fr; } }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .tags span { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--line); color: var(--muted); }
+  .card .btn { margin-top: 28px; align-self: flex-start; }
+  .card.small .btn { margin-top: auto; }
+  .card.small .tags { margin-bottom: 24px; }
+  .textlink { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--fg); border-bottom: 1.5px solid var(--orange); align-self: flex-start; margin-top: auto; padding-top: 18px; }
 
-  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-  .project { display: flex; flex-direction: column; gap: 14px; }
-  .project h3 { font-size: 26px; color: var(--bright); }
-  .project.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.05fr 1fr; gap: 34px; align-items: center; }
-  .term { background: var(--term-bg); border: 1px solid var(--line-strong); font-family: var(--mono); font-size: 13px; line-height: 1.75; box-shadow: 0 0 40px rgba(226,125,56,.08); }
-  .term-bar { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--faint); font-size: 12px; }
-  .term-bar i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; background: var(--faint); }
-  .term-bar i:first-child { background: var(--magenta); }
-  .term-body { padding: 14px 16px; min-height: 230px; white-space: pre-wrap; color: var(--dim); }
-  .term-body .p { color: var(--green); }
-  .term-body .c { color: var(--cyan); }
-  .term-body .m { color: var(--magenta); }
-  .term-body .y { color: var(--yellow); }
-  .feature-list { list-style: none; display: grid; gap: 7px; color: var(--dim); font-size: 15px; }
-  .feature-list li::before { content: "▸ "; color: var(--magenta); }
-  .project-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
-  @media (max-width: 860px) { .projects, .project.featured { grid-template-columns: 1fr; } }
-
-  .cp-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; }
-  .rating-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
-  .rating-num { font-family: var(--head); font-size: 64px; font-weight: 700; color: var(--bright); line-height: 1; text-shadow: 0 0 20px rgba(226,125,56,.4); }
-  .rank { color: var(--green); font-family: var(--mono); }
-  .chart { width: 100%; height: 160px; margin-top: 14px; overflow: visible; }
-  .chart .grid line { stroke: rgba(226,125,56,.08); }
-  .chart .line { fill: none; stroke: var(--cyan); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px var(--cyan)); stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 2.2s ease; }
-  .chart .area { fill: url(#areaGrad); opacity: 0; transition: opacity 1s ease 1.2s; }
-  .chart.drawn .line { stroke-dashoffset: 0; }
-  .chart.drawn .area { opacity: 1; }
-  .chart-meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 8px; }
-  .platforms { display: grid; gap: 12px; align-content: start; }
-  .total { padding: 18px 22px; border: 1px solid var(--cyan); background: rgba(226,125,56,.06); display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); color: var(--cyan); }
-  .total b { font-family: var(--head); font-size: 34px; color: var(--bright); }
-  .platform { display: block; padding: 16px 18px; }
-  .platform-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .platform .pname { font-family: var(--head); font-weight: 700; font-size: 19px; color: var(--bright); text-transform: uppercase; }
-  .platform .pval { font-family: var(--head); font-weight: 700; font-size: 24px; color: var(--cyan); }
-  .platform .pdesc { font-family: var(--mono); font-size: 12.5px; color: var(--dim); }
-  .bar { height: 6px; margin-top: 10px; background: rgba(226,125,56,.08); position: relative; overflow: hidden; }
-  .bar span { position: absolute; inset: 0 auto 0 0; width: 0; background: repeating-linear-gradient(90deg, var(--cyan) 0 8px, transparent 8px 10px); box-shadow: 0 0 10px var(--cyan); transition: width 1.8s cubic-bezier(.2,.8,.2,1); }
-  .achievements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
-  .achievement h3 { font-size: 20px; color: var(--bright); margin: 6px 0 4px; }
-  .achievement p { font-size: 14.5px; color: var(--dim); }
-  @media (max-width: 860px) { .cp-grid, .achievements { grid-template-columns: 1fr; } }
-
+  /* Records (alt) */
+  .cf { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: flex-end; justify-content: space-between; }
+  .cf .num { font-family: var(--display); font-weight: 700; font-size: clamp(64px, 8vw, 96px); line-height: .95; }
+  .cf .num em { font-family: var(--text); font-style: italic; font-weight: 400; font-size: 22px; color: var(--acc); margin-left: 10px; }
+  .sediment { margin-top: 30px; border: 1.5px solid var(--fg); }
+  .sediment div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border-top: 1.5px solid var(--fg); color: #231A14; font-weight: 600; }
+  .sediment div:first-child { border-top: 0; }
+  .sediment b { font-family: var(--display); font-size: 24px; }
+  .sediment a { text-decoration: none; }
+  .sediment a:hover { text-decoration: underline; }
+  .sed-1 { height: 66px; background: #FBF6EC; }
+  .sed-2 { height: 76px; background: #F3E9D8; }
+  .sed-3 { height: 46px; background: var(--orange); }
+  .feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 20px; }
+  .feat { background: var(--raised); padding: 18px 20px; }
+  .feat h3 { font-size: 22px; }
+  .feat p { margin: 6px 0 0; font-size: 16px; color: var(--muted); }
 
   /* Chess */
-  .chess-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-  .chess-card { padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
-  .chess-card .tag { display: flex; justify-content: space-between; gap: 8px; }
-  .chess-card .cv { font-family: var(--head); font-size: 44px; font-weight: 700; color: var(--bright); line-height: 1.05; text-shadow: 0 0 18px rgba(226,125,56,.35); }
-  .chess-card .best { font-family: var(--mono); font-size: 12.5px; color: var(--dim); }
-  .chess-card .best b { color: var(--green); font-weight: 400; }
-  .wld { display: flex; height: 6px; margin-top: 8px; background: rgba(226,125,56,.08); overflow: hidden; }
-  .wld i { display: block; height: 100%; width: 0; transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
-  .wld .w { background: var(--green); box-shadow: 0 0 8px var(--green); }
-  .wld .d { background: var(--draw-bar); }
-  .wld .l { background: var(--magenta); box-shadow: 0 0 8px rgba(111,182,232,.5); }
-  .wld-legend { font-family: var(--mono); font-size: 12px; color: var(--faint); display: flex; gap: 12px; }
-  .wld-legend .gw { color: var(--cyan); } .wld-legend .gl { color: var(--magenta); }
-  .chess-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  .chess-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin: 40px 0 14px; }
+  .chess-head:first-of-type { margin-top: 36px; }
+  .chess-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .chess-card { background: var(--raised); padding: 20px 22px; display: flex; flex-direction: column; gap: 4px; }
   .chess-card[hidden] { display: none; }
-  .chess-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 12px; }
-  .chess-grid + .chess-head { margin-top: 30px; }
-  .chess-status { color: var(--faint); }
-  .chess-status.err { color: #e0896a; }
+  .chess-card .cv { font-family: var(--display); font-weight: 700; font-size: 46px; line-height: 1.05; }
+  .chess-card .best { font-size: 15px; color: var(--muted); }
+  .chess-card .best b { color: var(--acc); font-weight: 600; }
+  .wld { display: flex; height: 6px; margin-top: 10px; background: var(--line); overflow: hidden; }
+  .wld i { display: block; height: 100%; width: 0; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .wld .w { background: var(--orange); }
+  .wld .d { background: var(--muted); opacity: .5; }
+  .wld .l { background: var(--fg); }
+  .wld-legend { font-size: 14px; color: var(--muted); display: flex; gap: 14px; }
+  .wld-legend .gw { color: var(--acc); font-weight: 600; } .wld-legend .gl { color: var(--fg); font-weight: 600; }
+  .chess-foot { margin-top: 22px; color: var(--muted); font-size: 16px; }
+  .chess-foot b { color: var(--fg); }
+  .chess-status.err { color: var(--acc); }
 
-  /* Log timeline */
-  .log { position: relative; display: grid; gap: 18px; padding-left: 34px; }
-  .log::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 1px; background: var(--line); }
-  .log .trace { position: absolute; left: 9px; top: 6px; width: 1px; height: 0; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); transition: height 1.8s ease; }
-  .entry::before { content: ""; position: absolute; left: -30px; top: 30px; width: 11px; height: 11px; transform: rotate(45deg); border: 2px solid var(--cyan); background: var(--bg); }
-  .entry.current::before { background: var(--magenta); border-color: var(--magenta); box-shadow: 0 0 12px var(--magenta); }
-  .entry-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; align-items: baseline; }
-  .entry h3 { font-size: 22px; color: var(--bright); }
-  .entry .date { font-family: var(--mono); font-size: 13px; color: var(--yellow); }
-  .entry .org { font-family: var(--mono); font-size: 13.5px; color: var(--cyan); }
-  .entry p { color: var(--dim); margin-top: 8px; }
+  /* Years: read like rock, the oldest layer at the bottom */
+  .layers { list-style: none; margin: 0; padding: 0; border: 1.5px solid var(--fg); }
+  .layers li { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; padding: 20px 22px; border-top: 1.5px solid var(--fg); }
+  .layers li:first-child { border-top: 0; }
+  .layers li:nth-child(1) { background: var(--surf); }
+  .layers li:nth-child(2) { background: color-mix(in srgb, var(--raised) 50%, var(--surf)); }
+  .layers li:nth-child(3) { background: var(--raised); }
+  .layers li:nth-child(4) { background: color-mix(in srgb, var(--raised) 88%, var(--fg)); padding: 26px 22px; }
+  .layers .when { flex: 0 0 130px; font-size: 15px; letter-spacing: .06em; color: var(--muted); }
+  .layers li:first-child .when { color: var(--acc); font-weight: 600; }
+  .layers .what { flex: 1 1 260px; }
+  .layers h3 { font-size: 24px; }
+  .layers p { margin: 4px 0 0; color: var(--muted); }
+  .edu { margin-top: 20px; background: var(--raised); padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: baseline; }
+  .edu h3 { font-size: 26px; }
+  .edu p { margin: 4px 0 0; color: var(--muted); }
 
-  .edu { display: grid; grid-template-columns: auto 1fr auto; gap: 26px; align-items: center; }
-  .edu-icon { width: 64px; height: 64px; display: grid; place-items: center; border: 1px solid var(--cyan); color: var(--cyan); }
-  .edu-icon .icon { width: 30px; height: 30px; }
-  .edu h3 { font-size: 24px; color: var(--bright); }
-  @media (max-width: 640px) { .edu { grid-template-columns: 1fr; } }
+  /* Contact (alt) */
+  .contact h2 { font-size: clamp(48px, 8vw, 112px); line-height: .98; margin-top: 18px; }
+  .contact h2 em { color: var(--acc); }
+  .contact .sub { margin: 26px 0 0; max-width: 52ch; color: var(--muted); font-size: 20px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .footer { margin-top: 88px; padding: 20px 0 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px 32px; justify-content: space-between; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
-  /* Contact terminal */
-  .contact { padding: 0; }
-  .contact .term-body { min-height: 0; padding: 28px clamp(20px, 4vw, 40px) 34px; font-size: 15px; }
-  .contact h2 { font-family: var(--display); font-size: clamp(22px, 3.6vw, 40px); letter-spacing: .08em; line-height: 1.25; color: var(--bright); margin: 10px 0 12px; }
-  .contact-list { list-style: none; margin: 22px 0 28px; display: grid; gap: 4px; }
-  .contact-list a { display: inline-flex; gap: 10px; align-items: baseline; padding: 4px 0; transition: color .2s; word-break: break-all; }
-  .contact-list a .k { color: var(--green); min-width: 112px; }
-  .contact-list a .v { color: var(--text); border-bottom: 1px dashed transparent; }
-  .contact-list a:hover .v { color: var(--cyan); border-color: var(--cyan); }
-  @media (max-width: 560px) { .contact-list a { flex-direction: column; gap: 0; } }
-
-  footer { margin-top: 90px; padding: 32px 0 40px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; color: var(--faint); }
-  .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-  .to-top { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 46px; height: 46px; display: grid; place-items: center; background: var(--chip-bg); color: var(--cyan); border: 1px solid var(--cyan); cursor: pointer; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .3s, transform .3s, background .2s, color .2s; }
-  .to-top:hover { background: var(--cyan); color: var(--bg); }
-  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
-  .scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); transform-origin: left; transform: scaleX(0); z-index: 60; }
-
-  /* Reveal */
-  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
-  .reveal.from-left { transform: translateX(-34px); }
-  .reveal.from-right { transform: translateX(34px); }
+  /* Reveal + reduced motion */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; transition-delay: var(--d, 0s); }
   .reveal.in { opacity: 1; transform: none; }
-  .reveal.in.flicker { animation: flicker .6s steps(1) 1; animation-delay: var(--d, 0s); }
-  @keyframes flicker { 0% { opacity: 0; } 15% { opacity: .8; } 25% { opacity: .1; } 40% { opacity: 1; } 55% { opacity: .4; } 70%, 100% { opacity: 1; } }
-
+  .to-top { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 48px; height: 48px; display: grid; place-items: center; border: 1.5px solid var(--main-fg); background: var(--main-bg); color: var(--main-fg); cursor: pointer; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .3s, transform .3s; }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-    .reveal { opacity: 1; transform: none; }
-    .chart .line { stroke-dashoffset: 0; }
-    .chart .area { opacity: 1; }
-    .glitch::before, .glitch::after, .scan { display: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .wld i { transition: none; }
   }
-  @media print {
-    .nav, .to-top, .scroll-progress, .scanlines, .vignette, #net, .boot { display: none !important; }
-    .reveal { opacity: 1 !important; transform: none !important; }
-  }
+  @media print { .nav, .to-top { display: none !important; } .reveal { opacity: 1; transform: none; } }
 </style>
 </head>
-<body class="booting">
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -475,744 +264,419 @@
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
-    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
-    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
-    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
-    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
   </defs>
 </svg>
 
-<!-- Boot sequence -->
-<div class="boot" id="boot" aria-hidden="true">
-  <div class="boot-box">
-    <div class="boot-log" id="bootLog"></div>
-    <div class="boot-bar"><span id="bootBar"></span></div>
-    <button class="boot-skip" id="bootSkip">[ press any key to skip ]</button>
-  </div>
-</div>
-
-<div class="bg-grid"></div>
-<canvas id="net" aria-hidden="true"></canvas>
-<div class="scanlines" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-<div class="scroll-progress" id="scrollProgress"></div>
-
-<header class="nav" id="nav">
-  <div class="container nav-inner">
-    <a href="#top" class="logo" aria-label="Yousuf Ibrahim — home"><span class="logo-mark">YI</span><span>yousuf.ibrahim<span class="blink hl">_</span></span></a>
+<header class="nav s-main" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">Yousuf Ibrahim</a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#about">about</a></li>
-      <li><a href="#skills">skills</a></li>
-      <li><a href="#projects">projects</a></li>
-      <li><a href="#cp">cp_stats</a></li>
-      <li><a href="#chess">chess</a></li>
-      <li><a href="#experience">experience</a></li>
-      <li><a href="#contact">contact</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#toolkit">Toolkit</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#records">Records</a></li>
+      <li><a href="#chess">Chess</a></li>
+      <li><a href="#years">Years</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="icon-btn theme-btn" id="themeBtn" aria-label="Switch to light mode" title="Toggle light / dark"><svg class="icon i-moon"><use href="#i-moon"/></svg><svg class="icon i-sun"><use href="#i-sun"/></svg></button>
-      <a href="#contact" class="btn btn-sm mg nav-cta">&gt; Connect</a>
-      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Light / dark"><svg class="icon i-moon"><use href="#i-moon"/></svg><svg class="icon i-sun"><use href="#i-sun"/></svg></button>
+      <a href="#contact" class="btn sm nav-cta">Contact</a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg class="icon"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
 
 <main id="top">
-  <!-- ================= HERO ================= -->
-  <section class="hero">
-    <div class="container hero-grid">
+  <!-- ================= HERO (main) ================= -->
+  <section class="hero s-main">
+    <div class="wrap hero-grid">
       <div class="hero-text">
-        <span class="signal reveal"><span class="status-dot"></span> OPEN TO SWE ROLES · READY TO SHIP</span>
-        <p class="pre reveal" style="--d:.1s">// long horizons. steady steps.</p>
-        <h1 class="glitch reveal" style="--d:.15s" data-text="Yousuf Ibrahim">Yousuf Ibrahim</h1>
-        <p class="typed reveal" style="--d:.25s" aria-label="Full-Stack Developer, Competitive Programmer, Problem Solver">
-          &gt; <span id="typed">full_stack_developer</span><span class="caret"></span>
-        </p>
-        <p class="hero-lead reveal" style="--d:.35s">
-          Computer Science undergrad from Chattogram, Bangladesh. I build <strong>full-stack web apps with React and Go</strong>,
-          have solved <strong>2000+ problems across online judges</strong>, and bring <strong>12 years of leadership</strong> to every team I join.
-        </p>
-        <div class="hero-ctas reveal" style="--d:.45s">
-          <a href="#projects" class="btn solid">Access projects <svg class="icon"><use href="#i-arrow"/></svg></a>
-          <a href="#contact" class="btn mg">Open channel</a>
+        <p class="label reveal">Software engineer · Chattogram, Bangladesh</p>
+        <h1 class="reveal" style="--d:.08s">Yousuf<br><span class="acc">Ibrahim</span></h1>
+        <p class="lead reveal" style="--d:.16s">I build <strong>full-stack web apps with React and Go</strong>, have solved <strong>2000+ problems</strong> across online judges, and bring <strong>12 years of leadership</strong> to every team I join.</p>
+        <div class="ctas reveal" style="--d:.24s">
+          <a href="#work" class="btn primary">See the work <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a href="#contact" class="btn">Open to SWE roles</a>
           <a href="Yousuf_Ibrahim_Resume.pdf" class="btn resume-link" download hidden><svg class="icon"><use href="#i-down"/></svg> Résumé</a>
         </div>
-        <div class="socials reveal" style="--d:.55s">
-          <span class="label">// links</span>
+        <div class="socials reveal" style="--d:.32s">
           <a class="icon-btn" href="https://github.com/yousuf-2004" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
           <a class="icon-btn" href="https://www.linkedin.com/in/yousufibrahim-175735231" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
           <a class="icon-btn" href="https://codeforces.com/profile/yousuf_25" target="_blank" rel="noopener" aria-label="Codeforces"><svg class="icon"><use href="#i-code"/></svg></a>
           <a class="icon-btn" href="mailto:yousufibrahim8710@gmail.com" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
         </div>
       </div>
-
-      <div class="target reveal from-right" style="--d:.3s">
-        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-        <div class="frame">
+      <div class="sun reveal" style="--d:.2s">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs><clipPath id="sunClip"><circle cx="200" cy="200" r="196"/></clipPath></defs>
+          <g clip-path="url(#sunClip)">
+            <rect class="disc" x="0" y="0" width="400" height="400"/>
+            <rect class="band" x="0" y="236" width="400" height="10"/>
+            <rect class="band" x="0" y="272" width="400" height="14"/>
+            <rect class="band" x="0" y="310" width="400" height="18"/>
+            <rect class="band" x="0" y="350" width="400" height="24"/>
+          </g>
+        </svg>
+        <div class="portrait">
           <img src="assets/yousuf-headshot.jpg" onerror="this.onerror=null;this.src='assets/yousuf-ibrahim.jpg'" alt="Portrait of Yousuf Ibrahim" width="680" height="850" fetchpriority="high">
-          <div class="scan"></div>
-          <div class="reticle"></div>
         </div>
-        <div class="hud-chip"><b>2000+</b>problems_solved</div>
-        <div class="profile" aria-label="Profile summary">
-          <div class="profile-title"><span>PROFILE</span><span>#1186</span></div>
-          <dl>
-            <dt>NAME</dt><dd>Yousuf Ibrahim</dd>
-            <dt>ROLE</dt><dd>Software Engineer</dd>
-            <dt>STACK</dt><dd>React · Go · C++</dd>
-            <dt>LOC</dt><dd>Chattogram, BD</dd>
-            <dt>STATUS</dt><dd class="ok">Available for hire</dd>
-          </dl>
-        </div>
+      </div>
+    </div>
+    <svg class="dunes" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      <path class="d1" d="M0 70 C180 30 340 30 520 62 C700 94 860 40 1040 46 C1220 52 1340 86 1440 70 L1440 160 L0 160 Z"/>
+      <path class="d2" d="M0 108 C200 78 360 96 560 110 C760 124 900 80 1100 90 C1260 98 1360 120 1440 112 L1440 160 L0 160 Z"/>
+    </svg>
+  </section>
+
+  <!-- ================= FIGURES (alt) ================= -->
+  <section class="s-alt" aria-label="Key figures">
+    <div class="wrap figures">
+      <div class="figure reveal"><div class="num"><span data-count="2000">2000</span><small>+</small></div><p class="label">Problems solved</p></div>
+      <div class="figure reveal" style="--d:.08s"><div class="num"><span data-count="1230">1230</span></div><p class="label">Codeforces peak</p></div>
+      <div class="figure reveal" style="--d:.16s"><div class="num"><span data-count="471">471</span></div><p class="label">Day streak</p></div>
+      <div class="figure reveal" style="--d:.24s"><div class="num"><span data-count="12">12</span></div><p class="label">Years leading</p></div>
+    </div>
+  </section>
+
+  <!-- ================= I · ABOUT (main) ================= -->
+  <section class="stratum s-main" id="about">
+    <div class="wrap split">
+      <div class="side reveal">
+        <svg class="glyph" viewBox="0 0 56 56" aria-hidden="true"><circle class="o" cx="28" cy="28" r="26"/><circle class="f" cx="28" cy="28" r="9"/></svg>
+        <p class="label">Stratum I</p>
+        <h2>Problem solver by habit</h2>
+      </div>
+      <div class="body reveal" style="--d:.1s">
+        <p>Hi, I’m Yousuf — a <strong>Computer Science undergrad</strong> at International Islamic University Chittagong who spends most of his free time solving problems. I’ve cleared <strong>2000+ problems</strong> across Codeforces, LeetCode, AtCoder and other online judges, and I currently hold a <strong>Pupil</strong> rating on Codeforces.</p>
+        <p>On the engineering side, I build <strong>full-stack web applications</strong> with React and Go — from REST API design and authentication on the server to responsive, accessible interfaces on the client.</p>
+        <p>I graduate in <strong>December 2026</strong>, I’ve competed at <strong>ICPC</strong>, and I show up to practice the same way I show up to lead: daily, so the streak compounds. I’m looking for a <strong>Software Engineer role</strong> where solving problems is the job, not just the hobby.</p>
+        <dl class="facts">
+          <div><dt>Location</dt><dd>Chattogram · open to relocate</dd></div>
+          <div><dt>Education</dt><dd>B.Sc. Computer Science, IIUC</dd></div>
+          <div><dt>Seeking</dt><dd>SWE · internships · new-grad</dd></div>
+          <div><dt>Focus</dt><dd>Full-stack web · algorithms</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <!-- ================= STATS ================= -->
-  <div class="container">
-    <div class="stats">
-      <div class="panel stat reveal flicker"><div class="k">problems_solved</div><div class="v"><span data-count="2000">0</span><small>+</small></div><div class="d">Across online judges</div></div>
-      <div class="panel stat reveal flicker" style="--d:.1s"><div class="k">peak_rating</div><div class="v"><span data-count="1230">0</span></div><div class="d">Codeforces · Pupil</div></div>
-      <div class="panel stat reveal flicker" style="--d:.2s"><div class="k">streak_days</div><div class="v"><span data-count="471">0</span></div><div class="d">Consecutive days solving</div></div>
-      <div class="panel stat reveal flicker" style="--d:.3s"><div class="k">leadership</div><div class="v"><span data-count="12">0</span><small>yrs</small></div><div class="d">Leading teams of volunteers</div></div>
-    </div>
-  </div>
-
-  <!-- ================= ABOUT ================= -->
-  <section class="block" id="about">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="cmd">cat about.txt</div>
-        <h2><span class="num">01</span><span data-scramble>Problem solver by habit</span></h2>
+  <!-- ================= II · TOOLKIT (main) ================= -->
+  <section class="stratum s-main" id="toolkit">
+    <div class="wrap split">
+      <div class="side reveal">
+        <svg class="glyph" viewBox="0 0 56 56" aria-hidden="true"><path class="o" d="M28 3 L53 50 L3 50 Z" stroke-linejoin="round"/><path class="f" d="M28 24 L38 43 L18 43 Z"/></svg>
+        <p class="label">Stratum II</p>
+        <h2>The toolkit</h2>
+        <p class="note">A strong algorithms foundation, paired with a modern full-stack toolkit.</p>
       </div>
-      <div class="about-grid">
-        <div class="panel about-text reveal from-left">
-          <p>Hi, I'm Yousuf — a <strong>Computer Science undergrad</strong> at International Islamic University Chittagong who spends most of his free time solving problems. I've cleared <strong>2000+ problems</strong> across Codeforces, LeetCode, AtCoder and other online judges, and I currently hold a <strong>Pupil</strong> rating on Codeforces.</p>
-          <p>On the engineering side, I build <strong>full-stack web applications</strong> with React and Go — from REST API design and authentication on the server to responsive, accessible interfaces on the client.</p>
-          <p>I graduate in <strong>December 2026</strong>, I've competed at <strong>ICPC</strong>, and I show up to practice the same way I show up to lead: daily, so the streak compounds. I'm looking for a <strong>Software Engineer role</strong> where solving problems is the job, not just the hobby.</p>
-        </div>
-        <div class="panel reveal from-right" style="--d:.1s">
-          <figure class="about-photo">
-            <img src="assets/yousuf-ibrahim.jpg" alt="Yousuf Ibrahim in Chattogram" width="680" height="850" loading="lazy">
-            <figcaption>IMG_002 · Chattogram, BD</figcaption>
-          </figure>
-          <div class="tag mg" style="margin-bottom:16px">// quick_facts</div>
-          <ul class="facts">
-            <li><small>Location</small><span>Chattogram, Bangladesh · open to relocate</span></li>
-            <li><small>Education</small><span>B.Sc. Computer Science, IIUC</span></li>
-            <li><small>Seeking</small><span>SWE roles · internships · new-grad</span></li>
-            <li><small>Focus</small><span>Full-stack web · algorithms &amp; DSA</span></li>
+      <dl class="kit body reveal" style="--d:.1s">
+        <div><dt>Languages</dt><dd>C++, Go, TypeScript, JavaScript, HTML, CSS</dd></div>
+        <div><dt>Frontend</dt><dd>React, React Router, Vite, Tailwind CSS, daisyUI, Recharts</dd></div>
+        <div><dt>Backend</dt><dd>Go, Gin, REST APIs, GORM, SQLite, JWT auth</dd></div>
+        <div><dt>CS core</dt><dd>Data structures, algorithms, OOP, DP, graphs, greedy, backtracking, STL</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, VS Code, ESLint, npm</dd></div>
+        <div><dt>People</dt><dd>Leadership, team coordination, communication, negotiation, consistency</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= III · WORK (main) ================= -->
+  <section class="stratum s-main" id="work">
+    <div class="wrap">
+      <div class="side reveal">
+        <svg class="glyph" viewBox="0 0 56 56" aria-hidden="true"><rect class="o" x="3" y="3" width="50" height="50"/><rect class="f" x="18" y="18" width="20" height="20"/></svg>
+        <p class="label">Stratum III</p>
+        <h2>What I built</h2>
+      </div>
+      <div class="work">
+        <article class="card feature reveal">
+          <p class="label">Featured · full-stack</p>
+          <h3>BookHive</h3>
+          <p>A full-stack reading companion where readers discover books, track Read / Wishlist / Borrowed lists, visualise their progress, and lend, sell or donate books to their community.</p>
+          <ul class="points">
+            <li>REST API in Go (Gin + GORM) with JWT auth and bcrypt-hashed passwords</li>
+            <li>React 19 SPA with protected routes, search, filters and sorting</li>
+            <li>Reading analytics with Recharts and per-user profile stats</li>
+            <li>Community marketplace with full CRUD and API tests</li>
           </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SKILLS ================= -->
-  <section class="block" id="skills">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="cmd">ls ./skills --all</div>
-        <h2><span class="num">02</span><span data-scramble>Loaded modules</span></h2>
-        <p>A strong algorithms foundation, paired with a modern full-stack toolkit.</p>
-      </div>
-      <div class="skills-grid">
-        <div class="panel hover reveal"><div class="module-head"><h3><svg class="icon"><use href="#i-code"/></svg>Languages</h3><span class="mono">mod_01</span></div>
-          <div class="chips"><span class="chip">C++</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Go</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
-        <div class="panel hover reveal" style="--d:.08s"><div class="module-head"><h3><svg class="icon"><use href="#i-layers"/></svg>Frontend</h3><span class="mono">mod_02</span></div>
-          <div class="chips"><span class="chip">React</span><span class="chip">React Router</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">daisyUI</span><span class="chip">Recharts</span></div></div>
-        <div class="panel hover reveal" style="--d:.16s"><div class="module-head"><h3><svg class="icon"><use href="#i-cpu"/></svg>Backend</h3><span class="mono">mod_03</span></div>
-          <div class="chips"><span class="chip">Go</span><span class="chip">Gin</span><span class="chip">REST APIs</span><span class="chip">GORM</span><span class="chip">SQLite</span><span class="chip">JWT Auth</span></div></div>
-        <div class="panel hover reveal" style="--d:.24s"><div class="module-head"><h3><svg class="icon"><use href="#i-trophy"/></svg>CS Core</h3><span class="mono">mod_04</span></div>
-          <div class="chips"><span class="chip">Data Structures</span><span class="chip">Algorithms</span><span class="chip">OOP</span><span class="chip">DP</span><span class="chip">Graphs</span><span class="chip">Greedy</span><span class="chip">Backtracking</span><span class="chip">STL</span></div></div>
-        <div class="panel hover reveal" style="--d:.32s"><div class="module-head"><h3><svg class="icon"><use href="#i-tool"/></svg>Tools</h3><span class="mono">mod_05</span></div>
-          <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">ESLint</span><span class="chip">npm</span></div></div>
-        <div class="panel hover reveal" style="--d:.4s"><div class="module-head"><h3><svg class="icon"><use href="#i-users"/></svg>Human</h3><span class="mono">mod_06</span></div>
-          <div class="chips"><span class="chip">Leadership</span><span class="chip">Team coordination</span><span class="chip">Communication</span><span class="chip">Negotiation</span><span class="chip">Consistency</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PROJECTS ================= -->
-  <section class="block" id="projects">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="cmd">./deploy --list</div>
-        <h2><span class="num">03</span><span data-scramble>Deployed operations</span></h2>
-        <p>From a production-style full-stack app to hundreds of carefully written algorithm solutions.</p>
-      </div>
-      <div class="projects">
-        <article class="panel project featured reveal">
-          <div class="term" aria-hidden="true">
-            <div class="term-bar"><span><i></i><i></i><i></i></span><span>bookhive — zsh</span></div>
-            <div class="term-body" id="bookhiveTerm"></div>
-          </div>
-          <div class="project">
-            <span class="tag mg">// featured · full-stack</span>
-            <h3>BookHive</h3>
-            <p class="dim">A full-stack reading companion where readers discover books, track Read / Wishlist / Borrowed lists, visualise their progress, and lend, sell or donate books to their community.</p>
-            <ul class="feature-list">
-              <li>REST API in Go (Gin + GORM) with JWT auth and bcrypt-hashed passwords</li>
-              <li>React 19 SPA with protected routes, search, filters and sorting</li>
-              <li>Reading analytics with Recharts and per-user profile stats</li>
-              <li>Community marketplace with full CRUD and API tests</li>
-            </ul>
-            <div class="chips"><span class="chip">React</span><span class="chip">Go</span><span class="chip">Gin</span><span class="chip">SQLite</span><span class="chip">Tailwind</span></div>
-            <div class="project-links"><a class="btn btn-sm solid" href="https://github.com/yousuf-2004/bookhive" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> View source</a></div>
-          </div>
+          <div class="tags"><span>React</span><span>Go</span><span>Gin</span><span>SQLite</span><span>Tailwind</span></div>
+          <a class="btn primary" href="https://github.com/yousuf-2004/bookhive" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> View source</a>
         </article>
-
-        <article class="panel hover project reveal">
-          <span class="tag">// algorithms · c++</span>
+        <article class="card small reveal" style="--d:.1s">
+          <p class="label">Algorithms · C++</p>
           <h3>CP Archive</h3>
-          <p class="dim"><strong class="hl" data-count="829">0</strong><span class="hl">+</span> accepted C++ solutions from Codeforces, AtCoder, CSES, LeetCode, LightOJ and VJudge — a running log of my problem-solving journey with a focus on clean, efficient code.</p>
-          <div class="chips"><span class="chip">C++</span><span class="chip">STL</span><span class="chip">DP</span><span class="chip">Graphs</span></div>
-          <div class="project-links"><a class="btn btn-sm" href="https://github.com/yousuf-2004/competitive-programming" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> Browse solutions</a></div>
+          <p class="big"><span data-count="829">829</span>+</p>
+          <p>Accepted C++ solutions from Codeforces, AtCoder, CSES, LeetCode, LightOJ and VJudge — a running log of my problem-solving journey, written for clarity as much as speed.</p>
+          <div class="tags"><span>C++</span><span>STL</span><span>DP</span><span>Graphs</span></div>
+          <a class="textlink" href="https://github.com/yousuf-2004/competitive-programming" target="_blank" rel="noopener">Browse solutions <svg class="icon"><use href="#i-arrow"/></svg></a>
         </article>
-
-        <article class="panel hover project reveal" style="--d:.1s">
-          <span class="tag">// typescript</span>
+        <article class="card small reveal" style="--d:.2s">
+          <p class="label">TypeScript</p>
           <h3>TypeScript Fundamentals</h3>
-          <p class="dim">Practical TypeScript covering generics, union types and type guards, tuples, interfaces, class inheritance and async validation — plus write-ups on <em>type vs interface</em> and <em>union inside intersection</em>.</p>
-          <div class="chips"><span class="chip">TypeScript</span><span class="chip">OOP</span><span class="chip">Tech writing</span></div>
-          <div class="project-links"><a class="btn btn-sm" href="https://github.com/yousuf-2004/Assignment-1" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> View source</a></div>
+          <p>Practical TypeScript covering generics, union types and type guards, tuples, interfaces, class inheritance and async validation — plus write-ups on <em>type vs interface</em> and <em>union inside intersection</em>.</p>
+          <div class="tags"><span>TypeScript</span><span>OOP</span><span>Tech writing</span></div>
+          <a class="textlink" href="https://github.com/yousuf-2004/Assignment-1" target="_blank" rel="noopener">View source <svg class="icon"><use href="#i-arrow"/></svg></a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ================= COMPETITIVE PROGRAMMING ================= -->
-  <section class="block" id="cp">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="cmd">query --user yousuf_25 --stats</div>
-        <h2><span class="num">04</span><span data-scramble>2000+ problems cracked</span></h2>
-        <p>Consistency over intensity — a 471-day streak across Codeforces, LeetCode, AtCoder and more.</p>
+  <!-- ================= IV · RECORDS (alt) ================= -->
+  <section class="stratum s-alt" id="records">
+    <div class="wrap split">
+      <div class="side reveal">
+        <svg class="glyph" viewBox="0 0 56 56" aria-hidden="true"><path class="o" d="M3 28 A25 25 0 0 1 53 28 Z" stroke-linejoin="round"/><path class="o" d="M3 34 H53 M3 42 H53 M3 50 H53"/><path class="f" d="M16 28 A12 12 0 0 1 40 28 Z"/></svg>
+        <p class="label">Stratum IV</p>
+        <h2>The record</h2>
+        <p class="note">Consistency over intensity — a 471-day streak across Codeforces, LeetCode, AtCoder and more.</p>
       </div>
-      <div class="cp-grid">
-        <div class="panel reveal from-left">
-          <div class="rating-top">
-            <div>
-              <div class="tag">codeforces_rating</div>
-              <div class="rating-num"><span data-count="1186">0</span></div>
-              <span class="rank">PUPIL</span> <span class="dim mono">· peak 1230</span>
-            </div>
-            <a class="btn btn-sm" href="https://codeforces.com/profile/yousuf_25" target="_blank" rel="noopener">yousuf_25 <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <div class="body reveal" style="--d:.1s">
+        <div class="cf">
+          <div>
+            <p class="label">Codeforces rating</p>
+            <p class="num" style="margin: 6px 0 0"><span data-count="1186">1186</span><em>Pupil · peak 1230</em></p>
           </div>
-          <svg class="chart" id="ratingChart" viewBox="0 0 260 110" preserveAspectRatio="none" role="img" aria-label="Codeforces rating trend, rising to a peak of 1230">
-            <defs><linearGradient id="areaGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e27d38" stop-opacity=".28"/><stop offset="1" stop-color="#e27d38" stop-opacity="0"/></linearGradient></defs>
-            <g class="grid"><line x1="0" x2="260" y1="22" y2="22"/><line x1="0" x2="260" y1="55" y2="55"/><line x1="0" x2="260" y1="88" y2="88"/></g>
-            <path class="area" d="M0,96 L30,82 L60,86 L95,58 L130,64 L165,34 L200,40 L240,22 L260,26 L260,110 L0,110 Z"/>
-            <path class="line" pathLength="1000" d="M0,96 L30,82 L60,86 L95,58 L130,64 L165,34 L200,40 L240,22 L260,26"/>
-          </svg>
-          <div class="chart-meta"><span>first_contest</span><span>peak · 1230</span></div>
+          <a class="btn sm" href="https://codeforces.com/profile/yousuf_25" target="_blank" rel="noopener">yousuf_25 <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="platforms">
-          <div class="total reveal from-right"><span>TOTAL_SOLVED</span><b><span data-count="2000">0</span>+</b></div>
-          <a class="panel hover platform reveal from-right" style="--d:.08s" href="https://codeforces.com/profile/yousuf_25" target="_blank" rel="noopener">
-            <div class="platform-top"><span class="pname">Codeforces</span><span class="pval">850+</span></div>
-            <div class="pdesc">pupil · peak 1230</div><div class="bar"><span data-width="43%"></span></div>
-          </a>
-          <a class="panel hover platform reveal from-right" style="--d:.16s" href="https://leetcode.com/u/yousuf-2004/" target="_blank" rel="noopener">
-            <div class="platform-top"><span class="pname">LeetCode</span><span class="pval">160+</span></div>
-            <div class="pdesc">dp · backtracking · arrays</div><div class="bar"><span data-width="8%"></span></div>
-          </a>
-          <div class="panel platform reveal from-right" style="--d:.24s">
-            <div class="platform-top"><span class="pname">Other judges</span><span class="pval">990+</span></div>
-            <div class="pdesc">atcoder · cses · gfg · hackerrank · codechef · lightoj</div><div class="bar"><span data-width="49%"></span></div>
-          </div>
+        <p class="label" style="margin-top: 34px">2000+ problems, laid down in layers</p>
+        <div class="sediment" role="img" aria-label="Problems solved by platform: Codeforces 850 plus, other judges 990 plus, LeetCode 160 plus">
+          <div class="sed-1"><a href="https://codeforces.com/profile/yousuf_25" target="_blank" rel="noopener">Codeforces</a><b>850+</b></div>
+          <div class="sed-2"><span>AtCoder · CSES · GFG · HackerRank · CodeChef · LightOJ</span><b>990+</b></div>
+          <div class="sed-3"><a href="https://leetcode.com/u/yousuf-2004/" target="_blank" rel="noopener">LeetCode</a><b>160+</b></div>
         </div>
-      </div>
-      <div class="achievements">
-        <div class="panel hover achievement reveal"><span class="tag mg">// achievement_01</span><h3>ICPC Participant</h3><p>Competed in the International Collegiate Programming Contest.</p></div>
-        <div class="panel hover achievement reveal" style="--d:.1s"><span class="tag mg">// achievement_02</span><h3>471-Day Streak</h3><p>Consecutive days of problem solving — and still running.</p></div>
-        <div class="panel hover achievement reveal" style="--d:.2s"><span class="tag mg">// achievement_03</span><h3>DSA Certified</h3><p>Plus 33+ days of the SDE Sheet Challenge.</p></div>
+        <div class="feats">
+          <div class="feat"><h3>ICPC participant</h3><p>Competed in the International Collegiate Programming Contest.</p></div>
+          <div class="feat"><h3>471-day streak</h3><p>Consecutive days of problem solving — and still running.</p></div>
+          <div class="feat"><h3>DSA certified</h3><p>Plus 33+ days of the SDE Sheet Challenge.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= CHESS ================= -->
-  <section class="block" id="chess">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="cmd">curl api.chess.com/pub/player/yousuf_ibrahim/stats</div>
-        <h2><span class="num">05</span><span data-scramble>Thinking moves ahead</span></h2>
-        <p>Same habit, different board — live ratings and records from my Chess.com and Lichess accounts, pulled straight from their public APIs.</p>
+  <!-- ================= V · CHESS (main) ================= -->
+  <section class="stratum s-main" id="chess">
+    <div class="wrap">
+      <div class="split">
+        <div class="side reveal">
+          <svg class="glyph" viewBox="0 0 56 56" aria-hidden="true"><rect class="o" x="3" y="3" width="50" height="50"/><rect class="f" x="3" y="3" width="25" height="25"/><rect class="f" x="28" y="28" width="25" height="25"/></svg>
+          <p class="label">Stratum V</p>
+          <h2>Thinking moves ahead</h2>
+        </div>
+        <p class="body reveal" style="--d:.1s; margin: 0; font-size: 20px; color: var(--muted); align-self: end">Same habit, different board — live ratings and records from my Chess.com and Lichess accounts, pulled straight from their public APIs.</p>
       </div>
-      <div class="chess-head reveal"><span class="tag">// chess.com</span><a class="btn btn-sm" href="https://www.chess.com/member/yousuf_ibrahim" target="_blank" rel="noopener">yousuf_ibrahim <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+
+      <div class="chess-head reveal"><p class="label">Chess.com</p><a class="btn sm" href="https://www.chess.com/member/yousuf_ibrahim" target="_blank" rel="noopener">yousuf_ibrahim <svg class="icon"><use href="#i-arrow"/></svg></a></div>
       <div class="chess-grid" id="chessGrid">
-        <div class="panel chess-card reveal" data-mode="chess_rapid"><span class="tag"><span>rapid</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
-        <div class="panel chess-card reveal" style="--d:.08s" data-mode="chess_blitz"><span class="tag"><span>blitz</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
-        <div class="panel chess-card reveal" style="--d:.16s" data-mode="chess_bullet"><span class="tag"><span>bullet</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
-        <div class="panel chess-card reveal" style="--d:.24s" data-mode="chess_daily"><span class="tag"><span>daily</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
-        <div class="panel chess-card reveal" style="--d:.32s" data-mode="tactics"><span class="tag"><span>puzzles</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div></div>
+        <div class="chess-card reveal" data-mode="chess_rapid"><p class="label">Rapid</p><div class="cv chess-rating">—</div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
+        <div class="chess-card reveal" data-mode="chess_blitz"><p class="label">Blitz</p><div class="cv chess-rating">—</div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
+        <div class="chess-card reveal" data-mode="chess_bullet"><p class="label">Bullet</p><div class="cv chess-rating">—</div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
+        <div class="chess-card reveal" data-mode="chess_daily"><p class="label">Daily</p><div class="cv chess-rating">—</div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
+        <div class="chess-card reveal" data-mode="tactics"><p class="label">Puzzles</p><div class="cv chess-rating">—</div><div class="best">peak <b class="chess-best">—</b></div></div>
       </div>
-      <div class="chess-head reveal"><span class="tag">// lichess</span><a class="btn btn-sm" href="https://lichess.org/@/yousuf_ibrahim" target="_blank" rel="noopener">yousuf_ibrahim <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+
+      <div class="chess-head reveal"><p class="label">Lichess</p><a class="btn sm" href="https://lichess.org/@/yousuf_ibrahim" target="_blank" rel="noopener">yousuf_ibrahim <svg class="icon"><use href="#i-arrow"/></svg></a></div>
       <div class="chess-grid" id="lichessGrid">
-        <div class="panel chess-card reveal" data-perf="bullet"><span class="tag"><span>bullet</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best"><b class="chess-games">—</b> games</div></div>
-        <div class="panel chess-card reveal" style="--d:.08s" data-perf="blitz"><span class="tag"><span>blitz</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best"><b class="chess-games">—</b> games</div></div>
-        <div class="panel chess-card reveal" style="--d:.16s" data-perf="rapid"><span class="tag"><span>rapid</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best"><b class="chess-games">—</b> games</div></div>
-        <div class="panel chess-card reveal" style="--d:.24s" data-perf="classical"><span class="tag"><span>classical</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best"><b class="chess-games">—</b> games</div></div>
-        <div class="panel chess-card reveal" style="--d:.32s" data-perf="puzzle"><span class="tag"><span>puzzles</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best"><b class="chess-games">—</b> games</div></div>
-        <div class="panel chess-card reveal" style="--d:.40s" id="lichessOverall"><span class="tag"><span>overall</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">rated games</div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
+        <div class="chess-card reveal" data-perf="bullet"><p class="label">Bullet</p><div class="cv chess-rating">—</div><div class="best"><b class="chess-games">—</b> games</div></div>
+        <div class="chess-card reveal" data-perf="blitz"><p class="label">Blitz</p><div class="cv chess-rating">—</div><div class="best"><b class="chess-games">—</b> games</div></div>
+        <div class="chess-card reveal" data-perf="rapid"><p class="label">Rapid</p><div class="cv chess-rating">—</div><div class="best"><b class="chess-games">—</b> games</div></div>
+        <div class="chess-card reveal" data-perf="classical"><p class="label">Classical</p><div class="cv chess-rating">—</div><div class="best"><b class="chess-games">—</b> games</div></div>
+        <div class="chess-card reveal" data-perf="puzzle"><p class="label">Puzzles</p><div class="cv chess-rating">—</div><div class="best"><b class="chess-games">—</b> games</div></div>
+        <div class="chess-card reveal" id="lichessOverall"><p class="label">Overall</p><div class="cv chess-rating">—</div><div class="best">rated games</div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
       </div>
-      <div class="chess-foot reveal">
-        <span><span class="hl">TOTAL_GAMES</span> <b class="mono" id="chessTotal" style="color:#fff">—</b> <span class="chess-status" id="chessStatus">· syncing…</span></span>
-      </div>
+      <p class="chess-foot">Total games <b id="chessTotal">—</b> <span class="chess-status" id="chessStatus">· syncing…</span></p>
     </div>
   </section>
 
-  <!-- ================= EXPERIENCE ================= -->
-  <section class="block" id="experience">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="cmd">tail -n 4 career.log</div>
-        <h2><span class="num">06</span><span data-scramble>12 years leading people</span></h2>
-        <p>A steady climb at Phulkuri Ashar, a community organization, from member to zonal head.</p>
+  <!-- ================= VI · YEARS (main) ================= -->
+  <section class="stratum s-main" id="years">
+    <div class="wrap split">
+      <div class="side reveal">
+        <svg class="glyph" viewBox="0 0 56 56" aria-hidden="true"><path class="o" d="M3 12 H53 M3 22 H53 M3 32 H53 M3 42 H53"/><rect class="f" x="3" y="46" width="50" height="7"/></svg>
+        <p class="label">Stratum VI</p>
+        <h2>Twelve years, layer by layer</h2>
+        <p class="note">A steady climb at Phulkuri Ashar, a community organization. Read it like rock: the oldest layer is at the bottom.</p>
       </div>
-      <div class="log" id="timeline">
-        <div class="trace"></div>
-        <div class="panel entry current reveal"><div class="entry-top"><h3>Zonal Head</h3><span class="date">[2026 — PRESENT]</span></div><div class="org">@ Phulkuri Ashar</div><p>Leading zonal operations and coordinating a team of volunteers — the current step in a 12-year climb through the organization.</p></div>
-        <div class="panel entry reveal"><div class="entry-top"><h3>Zonal Secretary</h3><span class="date">[2022 — 2026]</span></div><div class="org">@ Phulkuri Ashar</div><p>Managed organizational records, communications and zonal coordination for over three years.</p></div>
-        <div class="panel entry reveal"><div class="entry-top"><h3>Zonal Office Manager</h3><span class="date">[2019 — 2023]</span></div><div class="org">@ Phulkuri Ashar</div><p>Oversaw office administration and stakeholder negotiation, part-time alongside coursework.</p></div>
-        <div class="panel entry reveal"><div class="entry-top"><h3>Member</h3><span class="date">[2014 — 2023]</span></div><div class="org">@ Phulkuri Ashar</div><p>Joined at the beginning of secondary school — the first line of a commitment that's still running.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= EDUCATION ================= -->
-  <section class="block" id="education">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="cmd">whoami --education</div>
-        <h2><span class="num">07</span><span data-scramble>Training ground</span></h2>
-      </div>
-      <div class="panel hover edu reveal">
-        <div class="edu-icon"><svg class="icon"><use href="#i-cap"/></svg></div>
-        <div>
-          <h3>B.Sc. in Computer Science</h3>
-          <div class="hl mono">International Islamic University Chittagong (IIUC)</div>
-          <p class="dim" style="margin-top:6px">Member of the IIUC Computer Club · ICPC participant · Expected graduation December 2026</p>
-        </div>
-        <span class="mono" style="color:var(--yellow)">[2023 — 2026]</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= CONTACT ================= -->
-  <section class="block" id="contact">
-    <div class="container">
-      <div class="term contact reveal">
-        <div class="term-bar"><span><i></i><i></i><i></i></span><span>secure_channel — encrypted</span></div>
-        <div class="term-body">
-          <span class="p">root@yi:~$</span> ./open_channel --to yousuf
-          <div class="tag mg" style="margin-top:20px">08 // contact</div>
-          <h2 data-scramble>Let's build something together</h2>
-          <span class="dim" style="font-family:var(--sans)">Actively looking for Software Engineer roles, internships and new-grad positions. Channel is open.</span>
-          <ul class="contact-list">
-            <li><a href="mailto:yousufibrahim8710@gmail.com"><span class="k">&gt; mail</span><span class="v">yousufibrahim8710@gmail.com</span></a></li>
-            <li><a href="tel:+8801560058543"><span class="k">&gt; call</span><span class="v">+880 1560-058543</span></a></li>
-            <li><a href="https://www.linkedin.com/in/yousufibrahim-175735231" target="_blank" rel="noopener"><span class="k">&gt; linkedin</span><span class="v">in/yousufibrahim</span></a></li>
-            <li><a href="https://github.com/yousuf-2004" target="_blank" rel="noopener"><span class="k">&gt; github</span><span class="v">github.com/yousuf-2004</span></a></li>
-            <li><a href="https://codeforces.com/profile/yousuf_25" target="_blank" rel="noopener"><span class="k">&gt; codeforces</span><span class="v">yousuf_25</span></a></li>
-            <li><a href="https://leetcode.com/u/yousuf-2004/" target="_blank" rel="noopener"><span class="k">&gt; leetcode</span><span class="v">yousuf-2004</span></a></li>
-            <li><a href="https://www.chess.com/member/yousuf_ibrahim" target="_blank" rel="noopener"><span class="k">&gt; chess.com</span><span class="v">yousuf_ibrahim</span></a></li>
-            <li><a href="https://lichess.org/@/yousuf_ibrahim" target="_blank" rel="noopener"><span class="k">&gt; lichess</span><span class="v">yousuf_ibrahim</span></a></li>
-          </ul>
-          <div class="hero-ctas">
-            <a class="btn solid" href="mailto:yousufibrahim8710@gmail.com?subject=Opportunity%20for%20Yousuf"><svg class="icon"><use href="#i-mail"/></svg> Transmit email</a>
-            <a class="btn mg resume-link" href="Yousuf_Ibrahim_Resume.pdf" download hidden><svg class="icon"><use href="#i-down"/></svg> Download résumé</a>
-          </div>
-          <div style="margin-top:22px"><span class="p">root@yi:~$</span> <span class="caret blink" style="display:inline-block;width:9px;height:1em;background:var(--cyan);vertical-align:-2px"></span></div>
+      <div class="body reveal" style="--d:.1s">
+        <ol class="layers" reversed>
+          <li><span class="when">2026 — now</span><div class="what"><h3>Zonal Head</h3><p>Leading zonal operations and coordinating a team of volunteers — the current step in a 12-year climb.</p></div></li>
+          <li><span class="when">2022 — 2026</span><div class="what"><h3>Zonal Secretary</h3><p>Managed organizational records, communications and zonal coordination for over three years.</p></div></li>
+          <li><span class="when">2019 — 2023</span><div class="what"><h3>Zonal Office Manager</h3><p>Oversaw office administration and stakeholder negotiation, part-time alongside coursework.</p></div></li>
+          <li><span class="when">2014 — 2023</span><div class="what"><h3>Member</h3><p>Joined at the beginning of secondary school — the bedrock of a commitment that’s still running.</p></div></li>
+        </ol>
+        <div class="edu">
+          <div><h3>B.Sc. in Computer Science</h3><p>International Islamic University Chittagong (IIUC) · IIUC Computer Club · ICPC participant</p></div>
+          <p class="label">2023 — Dec 2026</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT (alt) ================= -->
+  <section class="stratum s-alt contact" id="contact">
+    <div class="wrap">
+      <p class="label reveal">Bedrock · get in touch</p>
+      <h2 class="reveal" style="--d:.08s">Let’s build<br><em>something</em><br>that lasts.</h2>
+      <p class="sub reveal" style="--d:.16s">Actively looking for Software Engineer roles, internships and new-grad positions.</p>
+      <div class="links reveal" style="--d:.24s">
+        <a class="btn primary" style="text-transform: none; letter-spacing: .02em" href="mailto:yousufibrahim8710@gmail.com?subject=Opportunity%20for%20Yousuf"><svg class="icon"><use href="#i-mail"/></svg> yousufibrahim8710@gmail.com</a>
+        <a class="btn" href="tel:+8801560058543">+880 1560-058543</a>
+        <a class="btn" href="https://www.linkedin.com/in/yousufibrahim-175735231" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/yousuf-2004" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://codeforces.com/profile/yousuf_25" target="_blank" rel="noopener">Codeforces</a>
+        <a class="btn" href="https://leetcode.com/u/yousuf-2004/" target="_blank" rel="noopener">LeetCode</a>
+        <a class="btn" href="https://www.chess.com/member/yousuf_ibrahim" target="_blank" rel="noopener">Chess.com</a>
+        <a class="btn" href="https://lichess.org/@/yousuf_ibrahim" target="_blank" rel="noopener">Lichess</a>
+        <a class="btn resume-link" href="Yousuf_Ibrahim_Resume.pdf" download hidden><svg class="icon"><use href="#i-down"/></svg> Résumé</a>
+      </div>
+      <footer class="footer">
+        <span>© <span id="year">2026</span> Yousuf Ibrahim</span>
+        <span>Chattogram, Bangladesh</span>
+      </footer>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="container footer-inner">
-    <span>© <span id="year">2026</span> Yousuf Ibrahim · Chattogram, BD</span>
-    <span><span class="status-dot"></span>&nbsp; connection secure</span>
-  </div>
-</footer>
-
-<button class="to-top" id="toTop" aria-label="Back to top"><svg class="icon"><use href="#i-up"/></svg></button>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg class="icon"><use href="#i-up"/></svg></button>
 
 <script>
-(() => {
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isLight = () => document.documentElement.getAttribute('data-theme') === 'light';
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const syncThemeUi = () => {
-    const btn = document.getElementById('themeBtn');
-    if (btn) { btn.setAttribute('aria-label', isLight() ? 'Switch to dark mode' : 'Switch to light mode'); btn.setAttribute('aria-pressed', isLight()); }
-    if (themeMeta) themeMeta.setAttribute('content', isLight() ? '#efe2cb' : '#0d0805');
-  };
-  syncThemeUi();
-  document.getElementById('themeBtn').addEventListener('click', () => {
-    const next = isLight() ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    syncThemeUi();
-    if (window.__redrawScene) window.__redrawScene();
-  });
+(function () {
   const $ = (s) => document.querySelector(s);
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('#year').textContent = new Date().getFullYear();
 
-  /* ---------- Boot sequence (once per session) ---------- */
-  const boot = $('#boot');
-  let seen = false;
-  try { seen = sessionStorage.getItem('booted') === '1'; } catch (e) {}
-  let started = false;
-  const startPage = () => {
-    if (started) return;
-    started = true;
-    boot.classList.add('done');
-    document.body.classList.remove('booting');
-    try { sessionStorage.setItem('booted', '1'); } catch (e) {}
-    init();
+  /* Theme toggle */
+  const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const syncTheme = () => {
+    $('#themeBtn').setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+    $('#themeBtn').setAttribute('aria-pressed', isDark());
+    themeMeta.setAttribute('content', isDark() ? '#1C1612' : '#FBF6EC');
   };
-  if (seen || reduceMotion) {
-    boot.remove();
-    document.body.classList.remove('booting');
-    started = true;
-    init();
-  } else {
-    const lines = [
-      ['> reading the wind', ' ..................... <span class="ok">[OK]</span>'],
-      ['> charting the deep desert', ' ............. <span class="ok">[OK]</span>'],
-      ['> sealing the stillsuit', ' ................ <span class="ok">[OK]</span>'],
-      ['> loading record: YOUSUF_IBRAHIM', ' ........ <span class="ok">[OK]</span>'],
-      ['> 2000+ problems carried across the sand', ' <span class="ok">[OK]</span>'],
-      ['<span class="warn">> CROSSING BEGINS</span>', ''],
-    ];
-    const log = $('#bootLog'), bar = $('#bootBar');
-    let i = 0;
-    const next = () => {
-      if (started) return;
-      if (i >= lines.length) { setTimeout(startPage, 450); return; }
-      const [a, b] = lines[i];
-      log.innerHTML += a;
-      setTimeout(() => { log.innerHTML += b + '\n'; i++; bar.style.width = (i / lines.length * 100) + '%'; setTimeout(next, 110); }, 160);
+  syncTheme();
+  $('#themeBtn').addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncTheme();
+  });
+
+  /* Mobile menu */
+  const menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
+  const setMenu = (open) => { navLinks.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  /* Header border + back-to-top */
+  const nav = $('#nav'), toTop = $('#toTop');
+  const onScroll = () => { nav.classList.toggle('scrolled', scrollY > 10); toTop.classList.toggle('show', scrollY > 700); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+  /* Count-up numbers */
+  const countUp = (el) => {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    const target = +el.dataset.count;
+    if (reduceMotion) { el.textContent = target; return; }
+    const start = performance.now(), dur = 1400;
+    const step = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
     };
-    next();
-    $('#bootSkip').addEventListener('click', startPage);
-    addEventListener('keydown', startPage, { once: true });
-    boot.addEventListener('click', startPage);
-  }
+    requestAnimationFrame(step);
+  };
 
-  function init() {
-    /* Mobile menu */
-    const menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
-    const setMenu = (open) => { navLinks.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
-    menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-    document.addEventListener('click', (e) => { if (!e.target.closest('.nav')) setMenu(false); });
-
-    /* Scroll effects */
-    const nav = $('#nav'), bar = $('#scrollProgress'), toTop = $('#toTop');
-    const onScroll = () => {
-      const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-      nav.classList.toggle('scrolled', y > 10);
-      bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-      toTop.classList.toggle('show', y > 700);
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
-
-    /* Typed roles */
-    const roles = ['full_stack_developer', 'competitive_programmer', 'react + go engineer', 'problem_solver'];
-    const typed = $('#typed');
-    if (!reduceMotion) {
-      let r = 0, i = roles[0].length, deleting = true;
-      const tick = () => {
-        typed.textContent = roles[r].slice(0, i);
-        if (deleting) {
-          i--;
-          if (i < 0) { deleting = false; r = (r + 1) % roles.length; i = 0; }
-          setTimeout(tick, 40);
-        } else {
-          i++;
-          if (i > roles[r].length) { deleting = true; i = roles[r].length; setTimeout(tick, 1800); return; }
-          setTimeout(tick, 80);
-        }
-      };
-      setTimeout(tick, 2000);
-    }
-
-    /* Counters */
-    const countUp = (el) => {
-      if (el.dataset.done) return;
-      el.dataset.done = '1';
-      const target = +el.dataset.count;
-      if (reduceMotion) { el.textContent = target; return; }
-      const start = performance.now(), dur = 1600;
-      const step = (now) => {
-        const p = Math.min((now - start) / dur, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    };
-
-    /* Decrypt / scramble text */
-    const glyphs = '!<>-_\\/[]{}=+*^?#01ABCDEF';
-    const scramble = (el) => {
-      if (el.dataset.done || reduceMotion) return;
-      el.dataset.done = '1';
-      const final = el.textContent;
-      let frame = 0;
-      const total = 22;
-      const run = () => {
-        const progress = frame / total;
-        el.textContent = [...final].map((ch, idx) =>
-          ch === ' ' || idx / final.length < progress ? ch : glyphs[Math.floor(Math.random() * glyphs.length)]).join('');
-        if (frame++ < total) requestAnimationFrame(() => setTimeout(run, 28));
-        else el.textContent = final;
-      };
-      run();
-    };
-
-    /* BookHive terminal */
-    const termLines = [
-      '<span class="p">$</span> git clone github.com/yousuf-2004/bookhive',
-      '<span class="p">$</span> npm run backend',
-      '<span class="c">[gin]</span> seeded 9 books',
-      '<span class="c">[gin]</span> BookHive API listening on <span class="y">:8080</span>',
-      '<span class="p">$</span> npm run dev',
-      '  <span class="m">VITE</span> ready in 312 ms',
-      '  ➜ Local: <span class="c">http://localhost:5173/</span>',
-      '<span class="p">$</span> go test ./...',
-      '<span class="y">ok</span>   bookhive-backend   0.309s',
-    ];
-    const typeTerm = (el) => {
-      if (el.dataset.done) return;
-      el.dataset.done = '1';
-      if (reduceMotion) { el.innerHTML = termLines.join('\n'); return; }
-      let k = 0;
-      const add = () => { if (k < termLines.length) { el.innerHTML += (k ? '\n' : '') + termLines[k++]; setTimeout(add, 260 + Math.random() * 260); } };
-      add();
-    };
-
-    /* Reveal observer */
-    const chart = $('#ratingChart');
+  /* Reveal on scroll */
+  const reveal = (el) => {
+    el.classList.add('in');
+    el.querySelectorAll('[data-count]').forEach(countUp);
+    if (el.matches('[data-count]')) countUp(el);
+    el.querySelectorAll('[data-width]').forEach((b) => { b.style.width = b.dataset.width; });
+  };
+  if ('IntersectionObserver' in window && !reduceMotion) {
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        el.classList.add('in');
-        el.querySelectorAll('[data-count]').forEach(countUp);
-        el.querySelectorAll('[data-scramble]').forEach(scramble);
-        el.querySelectorAll('[data-width]').forEach(b => { b.style.width = b.dataset.width; });
-        if (el.contains(chart)) chart.classList.add('drawn');
-        const term = el.querySelector('#bookhiveTerm');
-        if (term) typeTerm(term);
-        if (el.id === 'timeline') el.querySelector('.trace').style.height = 'calc(100% - 12px)';
-        io.unobserve(el);
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal, #timeline').forEach(el => io.observe(el));
-
-    /* Active nav link */
-    const links = [...document.querySelectorAll('.nav-links a')];
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id)); });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
-
-    /* Résumé buttons only when the PDF exists */
-    fetch('Yousuf_Ibrahim_Resume.pdf', { method: 'HEAD' })
-      .then(r => { if (r.ok) document.querySelectorAll('.resume-link').forEach(a => a.hidden = false); })
-      .catch(() => {});
-
-    /* Chess.com + Lichess live stats */
-    (function loadChess() {
-      const status = $('#chessStatus');
-      let total = 0;
-      const setCount = (card, el, v) => { el.dataset.count = v; if (card.classList.contains('in')) countUp(el); else el.textContent = '0'; };
-      const setWLD = (card, win, draw, loss) => {
-        const n = win + draw + loss;
-        card.querySelector('.cw').textContent = win.toLocaleString();
-        card.querySelector('.cd').textContent = draw.toLocaleString();
-        card.querySelector('.cl').textContent = loss.toLocaleString();
-        if (n) [['w', win], ['d', draw], ['l', loss]].forEach(([c, v]) => {
-          const i = card.querySelector('.wld .' + c); i.dataset.width = (v / n * 100).toFixed(1) + '%';
-          if (card.classList.contains('in')) i.style.width = i.dataset.width;
-        });
-        return n;
-      };
-      const getJSON = (url) => fetch(url, { headers: { Accept: 'application/json' } }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-
-      const chesscom = getJSON('https://api.chess.com/pub/player/yousuf_ibrahim/stats').then(d => {
-        document.querySelectorAll('#chessGrid .chess-card').forEach(card => {
-          const m = d[card.dataset.mode];
-          const last = m && (m.last ? m.last.rating : m.highest && m.highest.rating);
-          if (!m || !last) { card.hidden = true; return; }
-          setCount(card, card.querySelector('.chess-rating'), last);
-          card.querySelector('.chess-best').textContent = m.best ? m.best.rating : (m.highest ? m.highest.rating : last);
-          if (m.record) total += setWLD(card, m.record.win || 0, m.record.draw || 0, m.record.loss || 0);
-        });
-      });
-
-      const lichess = getJSON('https://lichess.org/api/user/yousuf_ibrahim').then(d => {
-        const perfs = d.perfs || {};
-        document.querySelectorAll('#lichessGrid [data-perf]').forEach(card => {
-          const p = perfs[card.dataset.perf];
-          const games = p && (p.games ?? p.nb);
-          if (!p || !games) { card.hidden = true; return; }
-          setCount(card, card.querySelector('.chess-rating'), p.rating);
-          card.querySelector('.chess-games').textContent = games.toLocaleString() + (p.prov ? ' · provisional' : '');
-        });
-        const c = d.count || {}, ov = $('#lichessOverall');
-        if (c.rated) {
-          setCount(ov, ov.querySelector('.chess-rating'), c.rated);
-          setWLD(ov, c.win || 0, c.draw || 0, c.loss || 0);
-        } else ov.hidden = true;
-        total += c.all || 0;
-      });
-
-      Promise.allSettled([chesscom, lichess]).then(([a, b]) => {
-        const down = [[a, 'chess.com'], [b, 'lichess']].filter(([r]) => r.status === 'rejected').map(([, n]) => n);
-        $('#chessTotal').textContent = (a.status === 'rejected' && b.status === 'rejected') ? '—' : total.toLocaleString();
-        if (!down.length) status.textContent = '· live from chess.com + lichess';
-        else { status.textContent = '· couldn\'t reach ' + down.join(' or ') + ' — see full profile'; status.classList.add('err'); }
-      });
-    })();
-
-    startNetwork();
+      entries.forEach((e) => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(reveal);
   }
+  // Numbers outside a .reveal (none today) still count when shown
+  document.querySelectorAll('[data-count]').forEach((el) => { if (!el.closest('.reveal')) countUp(el); });
 
-  /* ---------- Network-node background ---------- */
-  function startNetwork() {
-    const canvas = $('#net');
-    const ctx = canvas.getContext('2d');
-    let w, h, dpr = Math.min(devicePixelRatio || 1, 2), layers = [], grains = [], stars = [];
-    let mx = 0, smx = 0, worm = { x: -400, active: false, next: 6 };
-    const t0 = performance.now();
-    const rand = (a, b) => a + Math.random() * (b - a);
-    // far → near dune layers
-    const palette = [
-      { base: .60, amp: .05, fill: ['#5e2f17', '#4a240f'], lfill: ['#f0dcbb', '#ecd3ad'], rim: 'rgba(240,170,110,.10)', lrim: 'rgba(255,250,238,.55)', par: 6 },
-      { base: .69, amp: .055, fill: ['#47220f', '#36190a'], lfill: ['#ebd0a6', '#e6c799'], rim: 'rgba(240,160,95,.14)', lrim: 'rgba(255,248,232,.6)', par: 12 },
-      { base: .79, amp: .06, fill: ['#2e1609', '#231006'], lfill: ['#e5c493', '#dfbb87'], rim: 'rgba(245,165,95,.20)', lrim: 'rgba(255,246,226,.65)', par: 22 },
-      { base: .90, amp: .06, fill: ['#1a0c05', '#120804'], lfill: ['#dfb986', '#d8b07b'], rim: 'rgba(250,175,100,.26)', lrim: 'rgba(255,244,220,.7)', par: 36 },
-    ];
-    const resize = () => {
-      w = innerWidth; h = innerHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      layers = palette.map((p) => ({ ...p, waves: Array.from({ length: 3 }, (_, k) => ({ f: rand(.6, 1.4) * (k + 1) * Math.PI * 2 / w, ph: rand(0, 6.28), a: rand(.5, 1) / (k + 1) })) }));
-      const n = Math.round(Math.min(220, w * h / 6500));
-      grains = Array.from({ length: n }, () => ({ x: rand(0, w), y: rand(h * .25, h), v: rand(.6, 2.2), r: rand(.4, 1.4), o: rand(.15, .5), ph: rand(0, 6.28) }));
-      stars = Array.from({ length: Math.round(w * h / 14000) }, () => ({ x: rand(0, w), y: rand(0, h * .5), r: rand(.3, 1.1), o: rand(.15, .55), ph: rand(0, 6.28) }));
-    };
-    resize();
-    addEventListener('resize', resize);
-    addEventListener('mousemove', (e) => { mx = (e.clientX / w - .5); }, { passive: true });
+  /* Active nav link */
+  const links = [...navLinks.querySelectorAll('a')];
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id)); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((a) => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
 
-    const ridge = (L, x, i, shift) => {
-      let y = 0;
-      for (const v of L.waves) y += Math.sin((x + shift) * v.f + v.ph) * v.a;
-      // the rare ripple of something large moving under the nearest dune
-      if (i === 3 && worm.active) y -= 0.55 * Math.exp(-(((x - worm.x) / 90) ** 2));
-      return h * (L.base - L.amp * y);
-    };
+  /* Résumé buttons only when the PDF exists */
+  fetch('Yousuf_Ibrahim_Resume.pdf', { method: 'HEAD' })
+    .then((r) => { if (r.ok) document.querySelectorAll('.resume-link').forEach((a) => { a.hidden = false; }); })
+    .catch(() => {});
 
-    const draw = (now) => {
-      const t = ((now || performance.now()) - t0) / 1000;
-      ctx.clearRect(0, 0, w, h);
-      smx += (mx - smx) * .04;
-      const scroll = scrollY || 0;
-      const small = w < 700;
-      const light = isLight();
-
-      // stars, fading toward the horizon
-      if (!light) for (const s of stars) {
-        ctx.fillStyle = `rgba(246,234,211,${s.o * (.6 + .4 * Math.sin(t * 1.3 + s.ph)) * (1 - s.y / (h * .55))})`;
-        ctx.fillRect(s.x, s.y, s.r, s.r);
-      }
-
-      // twin moons, high and pale
-      const moon = (x, y, r, o) => {
-        const g = ctx.createRadialGradient(x, y, r * .2, x, y, r * 3.2);
-        g.addColorStop(0, `rgba(240,228,205,${o * .35})`); g.addColorStop(1, 'rgba(240,228,205,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = `rgba(238,226,204,${o})`; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(20,10,6,.55)'; ctx.beginPath(); ctx.arc(x + r * .35, y - r * .15, r * .92, 0, Math.PI * 2); ctx.fill();
-      };
-      if (!light) moon(small ? w * .8 : w * .5 - smx * 8, small ? 86 : h * .16, small ? 8 : 13, .75);
-      if (!light) moon(small ? w * .92 : w * .565 - smx * 10, small ? 74 : h * .115, small ? 4.5 : 7, .6);
-
-      // low, heavy sun with heat haze
-      const sx = w * (small ? .74 : .555) - smx * 14, sy = h * (small ? .74 : .665) + Math.min(scroll * .05, 80);
-      const sr = Math.max(55, Math.min(w, h) * (small ? .16 : .12));
-      const halo = ctx.createRadialGradient(sx, sy, sr * .6, sx, sy, sr * 4.2);
-      if (light) { halo.addColorStop(0, 'rgba(255,236,190,.55)'); halo.addColorStop(.4, 'rgba(255,220,160,.22)'); halo.addColorStop(1, 'rgba(255,210,150,0)'); }
-      else { halo.addColorStop(0, 'rgba(240,140,70,.30)'); halo.addColorStop(.4, 'rgba(200,90,40,.12)'); halo.addColorStop(1, 'rgba(160,60,25,0)'); }
-      ctx.globalAlpha = small ? .6 : 1;
-      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(sx, sy, sr * 4.2, 0, Math.PI * 2); ctx.fill();
-      const disc = ctx.createRadialGradient(sx, sy - sr * .3, sr * .1, sx, sy, sr);
-      if (light) { disc.addColorStop(0, 'rgba(255,253,244,.98)'); disc.addColorStop(.7, 'rgba(255,240,205,.9)'); disc.addColorStop(1, 'rgba(250,215,160,.7)'); }
-      else { disc.addColorStop(0, 'rgba(255,226,170,.95)'); disc.addColorStop(.6, 'rgba(246,168,92,.9)'); disc.addColorStop(1, 'rgba(214,102,46,.85)'); }
-      ctx.fillStyle = disc; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
-      // haze bands across the sun
-      ctx.fillStyle = light ? 'rgba(236,200,150,.25)' : 'rgba(60,24,10,.22)';
-      for (let k = 0; k < 4; k++) { const by = sy - sr * .1 + k * sr * .2 + Math.sin(t * .6 + k) * 2; ctx.fillRect(sx - sr, by, sr * 2, sr * .05 + k * 1.2); }
-      ctx.globalAlpha = 1;
-
-      // the ripple: every so often it rolls along the nearest ridge
-      if (!reduceMotion) {
-        if (!worm.active && t > worm.next) { worm.active = true; worm.x = -150; worm.dir = 1; }
-        if (worm.active) { worm.x += 1.6; if (worm.x > w + 150) { worm.active = false; worm.next = t + rand(18, 32); } }
-      }
-
-      // dunes, far to near, with sunlit rims and parallax
-      layers.forEach((L, i) => {
-        const shift = smx * L.par * 6 + scroll * L.par * .015;
-        const step = small ? 10 : 8;
-        ctx.beginPath(); ctx.moveTo(0, h);
-        for (let x = 0; x <= w + step; x += step) ctx.lineTo(x, ridge(L, x, i, shift));
-        ctx.lineTo(w, h); ctx.closePath();
-        const top = h * (L.base - L.amp);
-        const g = ctx.createLinearGradient(0, top, 0, h);
-        const f = light ? L.lfill : L.fill;
-        g.addColorStop(0, f[0]); g.addColorStop(1, f[1]);
-        ctx.fillStyle = g; ctx.fill();
-        // rim light, strongest on the sun side
-        const rim = ctx.createLinearGradient(0, 0, w, 0);
-        rim.addColorStop(0, 'rgba(0,0,0,0)'); rim.addColorStop(Math.max(0, Math.min(1, sx / w)), light ? L.lrim : L.rim); rim.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.strokeStyle = rim; ctx.lineWidth = 1.4; ctx.beginPath();
-        for (let x = 0; x <= w + step; x += step) { const y = ridge(L, x, i, shift); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-        ctx.stroke();
-        if (i === 3 && worm.active) {
-          // dust thrown up over the ripple
-          ctx.fillStyle = light ? 'rgba(190,140,85,.14)' : 'rgba(215,168,110,.10)';
-          for (let k = 0; k < 6; k++) { const dx = worm.x - 40 + k * 16 + Math.sin(t * 3 + k) * 4; ctx.beginPath(); ctx.arc(dx, ridge(L, dx, i, shift) - 6 - k % 3 * 4, 10 + k % 3 * 4, 0, Math.PI * 2); ctx.fill(); }
-        }
+  /* Chess.com + Lichess live stats */
+  (function loadChess() {
+    const status = $('#chessStatus');
+    let total = 0;
+    const shown = (card) => card.classList.contains('in') || reduceMotion;
+    const setNum = (card, el, v) => { el.dataset.count = v; if (shown(card)) { delete el.dataset.done; countUp(el); } else el.textContent = '0'; };
+    const setWLD = (card, win, draw, loss) => {
+      const n = win + draw + loss;
+      card.querySelector('.cw').textContent = win.toLocaleString();
+      card.querySelector('.cd').textContent = draw.toLocaleString();
+      card.querySelector('.cl').textContent = loss.toLocaleString();
+      if (n) [['w', win], ['d', draw], ['l', loss]].forEach(([c, v]) => {
+        const i = card.querySelector('.wld .' + c); i.dataset.width = (v / n * 100).toFixed(1) + '%';
+        if (shown(card)) i.style.width = i.dataset.width;
       });
-
-      // wind-blown sand
-      const gust = .6 + .4 * Math.sin(t * .35) + .25 * Math.sin(t * 1.7);
-      for (const g of grains) {
-        if (!reduceMotion) { g.x += g.v * gust * 1.4; g.y += Math.sin(t * 2 + g.ph) * .25; if (g.x > w + 10) { g.x = -10; g.y = rand(h * .25, h); } }
-        ctx.fillStyle = light ? `rgba(160,105,55,${g.o * .7})` : `rgba(222,176,120,${g.o})`;
-        ctx.fillRect(g.x, g.y, g.r * (1 + gust * 2.2), g.r);
-      }
-      if (!reduceMotion) requestAnimationFrame(draw);
+      return n;
     };
-    draw();
-    if (reduceMotion) window.__redrawScene = () => draw();
-  }
+    const getJSON = (url) => fetch(url, { headers: { Accept: 'application/json' } }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+
+    const chesscom = getJSON('https://api.chess.com/pub/player/yousuf_ibrahim/stats').then((d) => {
+      document.querySelectorAll('#chessGrid .chess-card').forEach((card) => {
+        const m = d[card.dataset.mode];
+        const last = m && (m.last ? m.last.rating : m.highest && m.highest.rating);
+        if (!m || !last) { card.hidden = true; return; }
+        setNum(card, card.querySelector('.chess-rating'), last);
+        card.querySelector('.chess-best').textContent = m.best ? m.best.rating : (m.highest ? m.highest.rating : last);
+        if (m.record) total += setWLD(card, m.record.win || 0, m.record.draw || 0, m.record.loss || 0);
+      });
+    });
+
+    const lichess = getJSON('https://lichess.org/api/user/yousuf_ibrahim').then((d) => {
+      const perfs = d.perfs || {};
+      document.querySelectorAll('#lichessGrid [data-perf]').forEach((card) => {
+        const p = perfs[card.dataset.perf];
+        const games = p && (p.games ?? p.nb);
+        if (!p || !games) { card.hidden = true; return; }
+        setNum(card, card.querySelector('.chess-rating'), p.rating);
+        card.querySelector('.chess-games').textContent = games.toLocaleString();
+        if (p.prov) card.querySelector('.best').append(' · provisional');
+      });
+      const c = d.count || {}, ov = $('#lichessOverall');
+      if (c.rated) { setNum(ov, ov.querySelector('.chess-rating'), c.rated); setWLD(ov, c.win || 0, c.draw || 0, c.loss || 0); }
+      else ov.hidden = true;
+      total += c.all || 0;
+    });
+
+    Promise.allSettled([chesscom, lichess]).then(([a, b]) => {
+      const down = [[a, 'Chess.com'], [b, 'Lichess']].filter(([r]) => r.status === 'rejected').map(([, n]) => n);
+      $('#chessTotal').textContent = (a.status === 'rejected' && b.status === 'rejected') ? '—' : total.toLocaleString();
+      if (!down.length) status.textContent = '· live from Chess.com and Lichess';
+      else { status.textContent = '· couldn’t reach ' + down.join(' or ') + ' — see the full profile'; status.classList.add('err'); }
+    });
+  })();
 })();
 </script>
 </body>
