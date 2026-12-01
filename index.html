@@ -336,6 +336,8 @@
   .wld-legend .gw { color: var(--green); } .wld-legend .gl { color: var(--magenta); }
   .chess-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; font-family: var(--mono); font-size: 13px; color: var(--dim); }
   .chess-card[hidden] { display: none; }
+  .chess-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 12px; }
+  .chess-grid + .chess-head { margin-top: 30px; }
   .chess-status { color: var(--faint); }
   .chess-status.err { color: var(--magenta); }
 
@@ -672,8 +674,9 @@
       <div class="section-head reveal">
         <div class="cmd">curl api.chess.com/pub/player/yousuf_ibrahim/stats</div>
         <h2><span class="num">05</span><span data-scramble>Thinking moves ahead</span></h2>
-        <p>Same habit, different board — live ratings and records from my Chess.com account, pulled straight from the public API.</p>
+        <p>Same habit, different board — live ratings and records from my Chess.com and Lichess accounts, pulled straight from their public APIs.</p>
       </div>
+      <div class="chess-head reveal"><span class="tag">// chess.com</span><a class="btn btn-sm" href="https://www.chess.com/member/yousuf_ibrahim" target="_blank" rel="noopener">yousuf_ibrahim <svg class="icon"><use href="#i-arrow"/></svg></a></div>
       <div class="chess-grid" id="chessGrid">
         <div class="panel chess-card reveal" data-mode="chess_rapid"><span class="tag"><span>rapid</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
         <div class="panel chess-card reveal" style="--d:.08s" data-mode="chess_blitz"><span class="tag"><span>blitz</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
@@ -681,9 +684,17 @@
         <div class="panel chess-card reveal" style="--d:.24s" data-mode="chess_daily"><span class="tag"><span>daily</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
         <div class="panel chess-card reveal" style="--d:.32s" data-mode="tactics"><span class="tag"><span>puzzles</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div></div>
       </div>
+      <div class="chess-head reveal"><span class="tag">// lichess</span><a class="btn btn-sm" href="https://lichess.org/@/yousuf_ibrahim" target="_blank" rel="noopener">yousuf_ibrahim <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+      <div class="chess-grid" id="lichessGrid">
+        <div class="panel chess-card reveal" data-perf="bullet"><span class="tag"><span>bullet</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best"><b class="chess-games">—</b> games</div></div>
+        <div class="panel chess-card reveal" style="--d:.08s" data-perf="blitz"><span class="tag"><span>blitz</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best"><b class="chess-games">—</b> games</div></div>
+        <div class="panel chess-card reveal" style="--d:.16s" data-perf="rapid"><span class="tag"><span>rapid</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best"><b class="chess-games">—</b> games</div></div>
+        <div class="panel chess-card reveal" style="--d:.24s" data-perf="classical"><span class="tag"><span>classical</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best"><b class="chess-games">—</b> games</div></div>
+        <div class="panel chess-card reveal" style="--d:.32s" data-perf="puzzle"><span class="tag"><span>puzzles</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best"><b class="chess-games">—</b> games</div></div>
+        <div class="panel chess-card reveal" style="--d:.40s" id="lichessOverall"><span class="tag"><span>overall</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">rated games</div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
+      </div>
       <div class="chess-foot reveal">
         <span><span class="hl">TOTAL_GAMES</span> <b class="mono" id="chessTotal" style="color:#fff">—</b> <span class="chess-status" id="chessStatus">· syncing…</span></span>
-        <a class="btn btn-sm" href="https://www.chess.com/member/yousuf_ibrahim" target="_blank" rel="noopener">yousuf_ibrahim <svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -743,6 +754,7 @@
             <li><a href="https://codeforces.com/profile/yousuf_25" target="_blank" rel="noopener"><span class="k">&gt; codeforces</span><span class="v">yousuf_25</span></a></li>
             <li><a href="https://leetcode.com/u/yousuf-2004/" target="_blank" rel="noopener"><span class="k">&gt; leetcode</span><span class="v">yousuf-2004</span></a></li>
             <li><a href="https://www.chess.com/member/yousuf_ibrahim" target="_blank" rel="noopener"><span class="k">&gt; chess.com</span><span class="v">yousuf_ibrahim</span></a></li>
+            <li><a href="https://lichess.org/@/yousuf_ibrahim" target="_blank" rel="noopener"><span class="k">&gt; lichess</span><span class="v">yousuf_ibrahim</span></a></li>
           </ul>
           <div class="hero-ctas">
             <a class="btn solid" href="mailto:yousufibrahim8710@gmail.com?subject=Opportunity%20for%20Yousuf"><svg class="icon"><use href="#i-mail"/></svg> Transmit email</a>
@@ -937,38 +949,58 @@
       .then(r => { if (r.ok) document.querySelectorAll('.resume-link').forEach(a => a.hidden = false); })
       .catch(() => {});
 
-    /* Chess.com live stats */
+    /* Chess.com + Lichess live stats */
     (function loadChess() {
       const status = $('#chessStatus');
-      fetch('https://api.chess.com/pub/player/yousuf_ibrahim/stats')
-        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(d => {
-          let total = 0;
-          document.querySelectorAll('#chessGrid .chess-card').forEach(card => {
-            const m = d[card.dataset.mode];
-            const last = m && (m.last ? m.last.rating : m.highest && m.highest.rating);
-            if (!m || !last) { card.hidden = true; return; }
-            const best = m.best ? m.best.rating : (m.highest ? m.highest.rating : last);
-            const r = card.querySelector('.chess-rating');
-            r.dataset.count = last;
-            if (card.classList.contains('in')) countUp(r); else r.textContent = '0';
-            card.querySelector('.chess-best').textContent = best;
-            if (m.record) {
-              const { win = 0, draw = 0, loss = 0 } = m.record, n = win + draw + loss;
-              total += n;
-              card.querySelector('.cw').textContent = win;
-              card.querySelector('.cd').textContent = draw;
-              card.querySelector('.cl').textContent = loss;
-              if (n) [['w', win], ['d', draw], ['l', loss]].forEach(([c, v]) => {
-                const i = card.querySelector('.wld .' + c); i.dataset.width = (v / n * 100).toFixed(1) + '%';
-                if (card.classList.contains('in')) i.style.width = i.dataset.width;
-              });
-            }
-          });
-          $('#chessTotal').textContent = total.toLocaleString();
-          status.textContent = '· live from chess.com';
-        })
-        .catch(() => { status.textContent = '· couldn\'t reach chess.com — see full profile'; status.classList.add('err'); });
+      let total = 0;
+      const setCount = (card, el, v) => { el.dataset.count = v; if (card.classList.contains('in')) countUp(el); else el.textContent = '0'; };
+      const setWLD = (card, win, draw, loss) => {
+        const n = win + draw + loss;
+        card.querySelector('.cw').textContent = win.toLocaleString();
+        card.querySelector('.cd').textContent = draw.toLocaleString();
+        card.querySelector('.cl').textContent = loss.toLocaleString();
+        if (n) [['w', win], ['d', draw], ['l', loss]].forEach(([c, v]) => {
+          const i = card.querySelector('.wld .' + c); i.dataset.width = (v / n * 100).toFixed(1) + '%';
+          if (card.classList.contains('in')) i.style.width = i.dataset.width;
+        });
+        return n;
+      };
+      const getJSON = (url) => fetch(url, { headers: { Accept: 'application/json' } }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+
+      const chesscom = getJSON('https://api.chess.com/pub/player/yousuf_ibrahim/stats').then(d => {
+        document.querySelectorAll('#chessGrid .chess-card').forEach(card => {
+          const m = d[card.dataset.mode];
+          const last = m && (m.last ? m.last.rating : m.highest && m.highest.rating);
+          if (!m || !last) { card.hidden = true; return; }
+          setCount(card, card.querySelector('.chess-rating'), last);
+          card.querySelector('.chess-best').textContent = m.best ? m.best.rating : (m.highest ? m.highest.rating : last);
+          if (m.record) total += setWLD(card, m.record.win || 0, m.record.draw || 0, m.record.loss || 0);
+        });
+      });
+
+      const lichess = getJSON('https://lichess.org/api/user/yousuf_ibrahim').then(d => {
+        const perfs = d.perfs || {};
+        document.querySelectorAll('#lichessGrid [data-perf]').forEach(card => {
+          const p = perfs[card.dataset.perf];
+          const games = p && (p.games ?? p.nb);
+          if (!p || !games) { card.hidden = true; return; }
+          setCount(card, card.querySelector('.chess-rating'), p.rating);
+          card.querySelector('.chess-games').textContent = games.toLocaleString() + (p.prov ? ' · provisional' : '');
+        });
+        const c = d.count || {}, ov = $('#lichessOverall');
+        if (c.rated) {
+          setCount(ov, ov.querySelector('.chess-rating'), c.rated);
+          setWLD(ov, c.win || 0, c.draw || 0, c.loss || 0);
+        } else ov.hidden = true;
+        total += c.all || 0;
+      });
+
+      Promise.allSettled([chesscom, lichess]).then(([a, b]) => {
+        const down = [[a, 'chess.com'], [b, 'lichess']].filter(([r]) => r.status === 'rejected').map(([, n]) => n);
+        $('#chessTotal').textContent = (a.status === 'rejected' && b.status === 'rejected') ? '—' : total.toLocaleString();
+        if (!down.length) status.textContent = '· live from chess.com + lichess';
+        else { status.textContent = '· couldn\'t reach ' + down.join(' or ') + ' — see full profile'; status.classList.add('err'); }
+      });
     })();
 
     startNetwork();
