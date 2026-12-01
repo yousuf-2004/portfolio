@@ -319,6 +319,26 @@
   .achievement p { font-size: 14.5px; color: var(--dim); }
   @media (max-width: 860px) { .cp-grid, .achievements { grid-template-columns: 1fr; } }
 
+
+  /* Chess */
+  .chess-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .chess-card { padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+  .chess-card .tag { display: flex; justify-content: space-between; gap: 8px; }
+  .chess-card .cv { font-family: var(--head); font-size: 44px; font-weight: 700; color: #fff; line-height: 1.05; text-shadow: 0 0 18px rgba(45,226,230,.35); }
+  .chess-card .best { font-family: var(--mono); font-size: 12.5px; color: var(--dim); }
+  .chess-card .best b { color: var(--green); font-weight: 400; }
+  .wld { display: flex; height: 6px; margin-top: 8px; background: rgba(45,226,230,.08); overflow: hidden; }
+  .wld i { display: block; height: 100%; width: 0; transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+  .wld .w { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .wld .d { background: var(--faint); }
+  .wld .l { background: var(--magenta); box-shadow: 0 0 8px var(--magenta); }
+  .wld-legend { font-family: var(--mono); font-size: 12px; color: var(--faint); display: flex; gap: 12px; }
+  .wld-legend .gw { color: var(--green); } .wld-legend .gl { color: var(--magenta); }
+  .chess-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  .chess-card[hidden] { display: none; }
+  .chess-status { color: var(--faint); }
+  .chess-status.err { color: var(--magenta); }
+
   /* Log timeline */
   .log { position: relative; display: grid; gap: 18px; padding-left: 34px; }
   .log::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 1px; background: var(--line); }
@@ -421,6 +441,7 @@
       <li><a href="#skills">skills</a></li>
       <li><a href="#projects">projects</a></li>
       <li><a href="#cp">cp_stats</a></li>
+      <li><a href="#chess">chess</a></li>
       <li><a href="#experience">experience</a></li>
       <li><a href="#contact">contact</a></li>
     </ul>
@@ -645,12 +666,34 @@
     </div>
   </section>
 
+  <!-- ================= CHESS ================= -->
+  <section class="block" id="chess">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="cmd">curl api.chess.com/pub/player/yousuf_ibrahim/stats</div>
+        <h2><span class="num">05</span><span data-scramble>Thinking moves ahead</span></h2>
+        <p>Same habit, different board — live ratings and records from my Chess.com account, pulled straight from the public API.</p>
+      </div>
+      <div class="chess-grid" id="chessGrid">
+        <div class="panel chess-card reveal" data-mode="chess_rapid"><span class="tag"><span>rapid</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
+        <div class="panel chess-card reveal" style="--d:.08s" data-mode="chess_blitz"><span class="tag"><span>blitz</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
+        <div class="panel chess-card reveal" style="--d:.16s" data-mode="chess_bullet"><span class="tag"><span>bullet</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
+        <div class="panel chess-card reveal" style="--d:.24s" data-mode="chess_daily"><span class="tag"><span>daily</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div><div class="wld"><i class="w"></i><i class="d"></i><i class="l"></i></div><div class="wld-legend"><span class="gw">W <span class="cw">—</span></span><span>D <span class="cd">—</span></span><span class="gl">L <span class="cl">—</span></span></div></div>
+        <div class="panel chess-card reveal" style="--d:.32s" data-mode="tactics"><span class="tag"><span>puzzles</span></span><div class="cv"><span class="chess-rating">—</span></div><div class="best">peak <b class="chess-best">—</b></div></div>
+      </div>
+      <div class="chess-foot reveal">
+        <span><span class="hl">TOTAL_GAMES</span> <b class="mono" id="chessTotal" style="color:#fff">—</b> <span class="chess-status" id="chessStatus">· syncing…</span></span>
+        <a class="btn btn-sm" href="https://www.chess.com/member/yousuf_ibrahim" target="_blank" rel="noopener">yousuf_ibrahim <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= EXPERIENCE ================= -->
   <section class="block" id="experience">
     <div class="container">
       <div class="section-head reveal">
         <div class="cmd">tail -n 4 career.log</div>
-        <h2><span class="num">05</span><span data-scramble>12 years leading people</span></h2>
+        <h2><span class="num">06</span><span data-scramble>12 years leading people</span></h2>
         <p>A steady climb at Phulkuri Ashar, a community organization, from member to zonal head.</p>
       </div>
       <div class="log" id="timeline">
@@ -668,7 +711,7 @@
     <div class="container">
       <div class="section-head reveal">
         <div class="cmd">whoami --education</div>
-        <h2><span class="num">06</span><span data-scramble>Training ground</span></h2>
+        <h2><span class="num">07</span><span data-scramble>Training ground</span></h2>
       </div>
       <div class="panel hover edu reveal">
         <div class="edu-icon"><svg class="icon"><use href="#i-cap"/></svg></div>
@@ -689,7 +732,7 @@
         <div class="term-bar"><span><i></i><i></i><i></i></span><span>secure_channel — encrypted</span></div>
         <div class="term-body">
           <span class="p">root@yi:~$</span> ./open_channel --to yousuf
-          <div class="tag mg" style="margin-top:20px">07 // contact</div>
+          <div class="tag mg" style="margin-top:20px">08 // contact</div>
           <h2 data-scramble>Let's build something together</h2>
           <span class="dim" style="font-family:var(--sans)">Actively looking for Software Engineer roles, internships and new-grad positions. Channel is open.</span>
           <ul class="contact-list">
@@ -699,6 +742,7 @@
             <li><a href="https://github.com/yousuf-2004" target="_blank" rel="noopener"><span class="k">&gt; github</span><span class="v">github.com/yousuf-2004</span></a></li>
             <li><a href="https://codeforces.com/profile/yousuf_25" target="_blank" rel="noopener"><span class="k">&gt; codeforces</span><span class="v">yousuf_25</span></a></li>
             <li><a href="https://leetcode.com/u/yousuf-2004/" target="_blank" rel="noopener"><span class="k">&gt; leetcode</span><span class="v">yousuf-2004</span></a></li>
+            <li><a href="https://www.chess.com/member/yousuf_ibrahim" target="_blank" rel="noopener"><span class="k">&gt; chess.com</span><span class="v">yousuf_ibrahim</span></a></li>
           </ul>
           <div class="hero-ctas">
             <a class="btn solid" href="mailto:yousufibrahim8710@gmail.com?subject=Opportunity%20for%20Yousuf"><svg class="icon"><use href="#i-mail"/></svg> Transmit email</a>
@@ -892,6 +936,40 @@
     fetch('Yousuf_Ibrahim_Resume.pdf', { method: 'HEAD' })
       .then(r => { if (r.ok) document.querySelectorAll('.resume-link').forEach(a => a.hidden = false); })
       .catch(() => {});
+
+    /* Chess.com live stats */
+    (function loadChess() {
+      const status = $('#chessStatus');
+      fetch('https://api.chess.com/pub/player/yousuf_ibrahim/stats')
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(d => {
+          let total = 0;
+          document.querySelectorAll('#chessGrid .chess-card').forEach(card => {
+            const m = d[card.dataset.mode];
+            const last = m && (m.last ? m.last.rating : m.highest && m.highest.rating);
+            if (!m || !last) { card.hidden = true; return; }
+            const best = m.best ? m.best.rating : (m.highest ? m.highest.rating : last);
+            const r = card.querySelector('.chess-rating');
+            r.dataset.count = last;
+            if (card.classList.contains('in')) countUp(r); else r.textContent = '0';
+            card.querySelector('.chess-best').textContent = best;
+            if (m.record) {
+              const { win = 0, draw = 0, loss = 0 } = m.record, n = win + draw + loss;
+              total += n;
+              card.querySelector('.cw').textContent = win;
+              card.querySelector('.cd').textContent = draw;
+              card.querySelector('.cl').textContent = loss;
+              if (n) [['w', win], ['d', draw], ['l', loss]].forEach(([c, v]) => {
+                const i = card.querySelector('.wld .' + c); i.dataset.width = (v / n * 100).toFixed(1) + '%';
+                if (card.classList.contains('in')) i.style.width = i.dataset.width;
+              });
+            }
+          });
+          $('#chessTotal').textContent = total.toLocaleString();
+          status.textContent = '· live from chess.com';
+        })
+        .catch(() => { status.textContent = '· couldn\'t reach chess.com — see full profile'; status.classList.add('err'); });
+    })();
 
     startNetwork();
   }
