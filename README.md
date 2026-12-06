@@ -6,7 +6,7 @@ A personal portfolio website for Yousuf Ibrahim, a software engineer and competi
 
 This project showcases:
 - Personal introduction and background
-- Toolkit, projects and competitive programming record
+- Toolkit, projects (EventHive API, BookHive, CP archive) and competitive programming record
 - Live chess ratings from Chess.com and Lichess
 - Leadership timeline, education, contact details and resume link
 

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yousuf Ibrahim — Software Engineer & Competitive Programmer</title>
-<meta name="description" content="Yousuf Ibrahim — Computer Science undergrad from Chattogram, Bangladesh. Full-stack developer (React + Go) and competitive programmer with 2000+ problems solved across online judges. Open to Software Engineer roles.">
+<meta name="description" content="Yousuf Ibrahim — Computer Science undergrad from Chattogram, Bangladesh. Full-stack developer (React, Go, Node.js + PostgreSQL) and competitive programmer with 2000+ problems solved across online judges. Open to Software Engineer roles.">
 <meta name="author" content="Yousuf Ibrahim">
 <meta name="theme-color" content="#FBF6EC">
 <meta property="og:title" content="Yousuf Ibrahim — Software Engineer">
-<meta property="og:description" content="Full-stack developer (React + Go) and competitive programmer with 2000+ problems solved across online judges.">
+<meta property="og:description" content="Full-stack developer (React, Go, Node.js) and competitive programmer with 2000+ problems solved across online judges.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/yousuf-ibrahim.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23231A14'/%3E%3Ccircle cx='50' cy='50' r='34' fill='%23F26B1D'/%3E%3Crect x='10' y='60' width='80' height='5' fill='%23231A14'/%3E%3Crect x='10' y='71' width='80' height='7' fill='%23231A14'/%3E%3C/svg%3E">
@@ -167,6 +167,11 @@
   .card { background: var(--raised); padding: clamp(26px, 3.4vw, 44px); display: flex; flex-direction: column; }
   .card.feature { flex: 999 1 540px; min-width: 0; background: var(--alt-bg); color: var(--alt-fg); --fg: var(--alt-fg); --muted: var(--alt-muted); --line: var(--alt-line); --acc: var(--alt-acc); --surf: var(--alt-bg); }
   .card.small { flex: 1 1 300px; }
+  .work .card.feature, .card.wide { flex: 1 1 100%; min-width: 0; }
+  .card .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .card .actions .btn { margin-top: 0; }
+  .card .label .new { color: var(--acc); }
+  .card code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
   .card h3 { font-size: clamp(34px, 4vw, 54px); margin-top: 12px; }
   .card.small h3 { font-size: 30px; }
   .card p { margin: 14px 0 0; color: var(--muted); }
@@ -299,7 +304,7 @@
       <div class="hero-text">
         <p class="label reveal">Software engineer · Chattogram, Bangladesh</p>
         <h1 class="reveal" style="--d:.08s">Yousuf<br><span class="acc">Ibrahim</span></h1>
-        <p class="lead reveal" style="--d:.16s">I build <strong>full-stack web apps with React and Go</strong>, have solved <strong>2000+ problems</strong> across online judges, and bring <strong>12 years of leadership</strong> to every team I join.</p>
+        <p class="lead reveal" style="--d:.16s">I build <strong>full-stack web apps with React, Go and TypeScript</strong>, have solved <strong>2000+ problems</strong> across online judges, and bring <strong>12 years of leadership</strong> to every team I join.</p>
         <div class="ctas reveal" style="--d:.24s">
           <a href="#work" class="btn primary">See the work <svg class="icon"><use href="#i-arrow"/></svg></a>
           <a href="#contact" class="btn">Open to SWE roles</a>
@@ -354,7 +359,7 @@
       </div>
       <div class="body reveal" style="--d:.1s">
         <p>Hi, I’m Yousuf — a <strong>Computer Science undergrad</strong> at International Islamic University Chittagong who spends most of his free time solving problems. I’ve cleared <strong>2000+ problems</strong> across Codeforces, LeetCode, AtCoder and other online judges, and I currently hold a <strong>Pupil</strong> rating on Codeforces.</p>
-        <p>On the engineering side, I build <strong>full-stack web applications</strong> with React and Go — from REST API design and authentication on the server to responsive, accessible interfaces on the client.</p>
+        <p>On the engineering side, I build <strong>full-stack web applications</strong> with React, Go and Node.js — from REST API design, authentication and race-safe PostgreSQL transactions on the server to responsive, accessible interfaces on the client.</p>
         <p>I graduate in <strong>December 2026</strong>, I’ve competed at <strong>ICPC</strong>, and I show up to practice the same way I show up to lead: daily, so the streak compounds. I’m looking for a <strong>Software Engineer role</strong> where solving problems is the job, not just the hobby.</p>
         <dl class="facts">
           <div><dt>Location</dt><dd>Chattogram · open to relocate</dd></div>
@@ -378,9 +383,9 @@
       <dl class="kit body reveal" style="--d:.1s">
         <div><dt>Languages</dt><dd>C++, Go, TypeScript, JavaScript, HTML, CSS</dd></div>
         <div><dt>Frontend</dt><dd>React, React Router, Vite, Tailwind CSS, daisyUI, Recharts</dd></div>
-        <div><dt>Backend</dt><dd>Go, Gin, REST APIs, GORM, SQLite, JWT auth</dd></div>
+        <div><dt>Backend</dt><dd>Node.js, Express, Go, Gin, REST APIs, PostgreSQL, SQL transactions, GORM, SQLite, JWT auth</dd></div>
         <div><dt>CS core</dt><dd>Data structures, algorithms, OOP, DP, graphs, greedy, backtracking, STL</dd></div>
-        <div><dt>Tools</dt><dd>Git, GitHub, VS Code, ESLint, npm</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, VS Code, ESLint, npm, tsup, Vercel, NeonDB</dd></div>
         <div><dt>People</dt><dd>Leadership, team coordination, communication, negotiation, consistency</dd></div>
       </dl>
     </div>
@@ -396,7 +401,25 @@
       </div>
       <div class="work">
         <article class="card feature reveal">
-          <p class="label">Featured · full-stack</p>
+          <p class="label"><span class="new">New</span> · Featured · backend</p>
+          <h3>EventHive API</h3>
+          <p>The backend for an event and ticket booking platform. Organizers publish events; attendees search them, book seats and cancel bookings — and seat counts stay correct even when many people book at the same moment.</p>
+          <ul class="points">
+            <li>Race-safe booking: PostgreSQL transactions with <code>SELECT … FOR UPDATE</code> row locks, so seats never oversell</li>
+            <li>Raw SQL with the native <code>pg</code> driver — no ORM — and tables created on startup</li>
+            <li>JWT auth with bcrypt and role-based access for attendees and organizers</li>
+            <li>10 REST endpoints with field-level validation errors and a consistent response shape</li>
+            <li>Modular Express 5 layout: routes, controllers and services per domain</li>
+            <li>Strict TypeScript, bundled with tsup and deployed with NeonDB</li>
+          </ul>
+          <div class="tags"><span>TypeScript</span><span>Node.js</span><span>Express 5</span><span>PostgreSQL</span><span>JWT</span></div>
+          <div class="actions">
+            <a class="btn primary" href="https://event-hive-three-xi.vercel.app/" target="_blank" rel="noopener">Live API <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a class="btn" href="https://github.com/yousuf-2004/yousuf-2004-Event-Management" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> View source</a>
+          </div>
+        </article>
+        <article class="card wide reveal" style="--d:.1s">
+          <p class="label">Full-stack</p>
           <h3>BookHive</h3>
           <p>A full-stack reading companion where readers discover books, track Read / Wishlist / Borrowed lists, visualise their progress, and lend, sell or donate books to their community.</p>
           <ul class="points">
@@ -406,9 +429,9 @@
             <li>Community marketplace with full CRUD and API tests</li>
           </ul>
           <div class="tags"><span>React</span><span>Go</span><span>Gin</span><span>SQLite</span><span>Tailwind</span></div>
-          <a class="btn primary" href="https://github.com/yousuf-2004/bookhive" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> View source</a>
+          <a class="btn" href="https://github.com/yousuf-2004/bookhive" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> View source</a>
         </article>
-        <article class="card small reveal" style="--d:.1s">
+        <article class="card small reveal" style="--d:.15s">
           <p class="label">Algorithms · C++</p>
           <h3>CP Archive</h3>
           <p class="big"><span data-count="829">829</span>+</p>
