@@ -1,6 +1,6 @@
 # Yousuf Ibrahim Portfolio
 
-A personal portfolio website for Yousuf Ibrahim, a software engineer and competitive programmer. It's a fast, dependency-free single page that tells a story: an illustrated hero of Chattogram at dawn where a trail climbs the hills past life milestones, and project sections where each project acts out the problem it solves, then the fix.
+A personal portfolio website for Yousuf Ibrahim, a software engineer and competitive programmer. It's a fast, dependency-free single page: the hero opens with an 18-second motion-graphics reel, and each project section acts out the problem it solves, then the fix.
 
 ## Overview
 
@@ -13,7 +13,7 @@ This project showcases:
 Design:
 - **Palette:** black `#000000`, violet `#7D39EB`, lime `#C6FF33` and white `#FFFFFF`. Lime always marks a fix, violet is the brand colour, and one coral (`#D7264F` / `#FF5C7A`) marks a problem.
 - **Type:** Bricolage Grotesque (condensed) for headings, IBM Plex Sans for text, JetBrains Mono only inside code scenes, all from Google Fonts.
-- **Story hero:** a hand-drawn SVG landscape of Chattogram (hills, port cranes, a ship on the Karnaphuli). On load the lime sun rises, the hills settle, the trail draws itself and milestones appear (2014 joined Phulkuri Ashar, 2023 started CS at IIUC, 2000+ problems, next: your team). The layers move at different speeds on scroll and mouse movement.
+- **Hero reel:** an 18-second silent showreel (`assets/hero-reel.webm` / `.mp4`, poster `assets/hero-reel-poster.jpg`) in flat motion graphics and kinetic type: Chattogram between the hills and the river, one problem a day for 471 days, then the EventHive, BookHive and CP Archive fixes, ending on "Next: your team". It plays muted while on screen, has a pause button and progress bar, and stays on its poster for visitors who prefer reduced motion.
 - **Problem → fix scenes:** each project has an animated stage that plays the problem first, then the fix:
   - EventHive API: two people book the last seat; without a row lock it oversells, with `SELECT … FOR UPDATE` the second request waits and gets "sold out".
   - BookHive: books scattered across apps are sorted onto Read, Wishlist and Borrowed shelves with a reading chart.
@@ -24,7 +24,21 @@ Design:
 - Every animation respects `prefers-reduced-motion` (the end state is shown instead)
 - Responsive from phones to wide desktops, with a mobile menu
 
-All CSS and JavaScript is embedded in `index.html`; the portrait lives in `assets/`.
+All CSS and JavaScript is embedded in `index.html`; images and the reel live in `assets/`.
+
+The reel's source is in `video/`, a [HyperFrames](https://hyperframes.heygen.com) composition (HTML + GSAP rendered frame by frame). To change it, edit `video/index.html`, then render and encode it for the web:
+
+```bash
+cd video && npx hyperframes@0.10.56 render --quality delivery -o reel.mp4
+```
+
+```bash
+ffmpeg -i video/reel.mp4 -an -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart assets/hero-reel.mp4
+```
+
+```bash
+ffmpeg -i video/reel.mp4 -an -c:v libvpx-vp9 -b:v 0 -crf 36 -row-mt 1 assets/hero-reel.webm
+```
 
 ## Project Structure
 
@@ -32,8 +46,10 @@ All CSS and JavaScript is embedded in `index.html`; the portrait lives in `asset
 .
 ├── index.html
 ├── assets/
+│   ├── hero-reel.webm / hero-reel.mp4 / hero-reel-poster.jpg
 │   ├── yousuf-headshot.jpg   (hero avatar)
 │   └── yousuf-ibrahim.jpg
+├── video/                    (source of the hero reel)
 ├── LICENSE
 ├── README.md
 └── .gitignore (if present in your repository)
