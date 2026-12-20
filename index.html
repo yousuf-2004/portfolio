@@ -108,35 +108,64 @@
     .nav-links a { padding: 12px 0; }
   }
 
-  /* ---------- Hero: name, then the reel ---------- */
-  .hero { background: #000; color: #fff; padding: clamp(36px, 5vw, 72px) 0 clamp(40px, 5vw, 64px); }
-  .hero-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 72px); align-items: end; }
-  @media (max-width: 900px) { .hero-head { grid-template-columns: 1fr; } }
+  /* ---------- Hero: a live, full-screen motion sequence ----------
+     Five chapters loop: City, Streak, EventHive, BookHive, Archive.
+     Each one wipes in its own ground colour; text and buttons follow. */
+  .hero {
+    --hbg: #000000; --hfg: #FFFFFF; --hacc: #C6FF33; --hacc-fg: #000000;
+    position: relative; overflow: hidden; background: var(--hbg); color: var(--hfg);
+    min-height: max(620px, calc(100svh - 68px)); display: flex; flex-direction: column;
+  }
+  .hwipe { position: absolute; inset: 0; transform: scaleX(0); transform-origin: 0 50%; z-index: 0; }
+  .hero > .wrap { position: relative; z-index: 1; width: 100%; }
+  .hero-grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(24px, 4vw, 64px); align-items: center; padding-top: clamp(28px, 4vw, 56px); padding-bottom: 20px; }
   .hero-top { display: flex; align-items: center; gap: 14px; }
-  .hero-top img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.4); }
-  .hero .where { font-size: 16px; color: rgba(255,255,255,.72); }
-  .hero h1 { font-size: clamp(60px, 10.5vw, 150px); line-height: .88; margin-top: 18px; font-variation-settings: "wdth" 75; letter-spacing: -.025em; color: #fff; }
-  .lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; max-width: 32em; color: rgba(255,255,255,.82); }
+  .hero-top img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid color-mix(in srgb, var(--hfg) 40%, transparent); }
+  .hero .where { font-size: 16px; color: color-mix(in srgb, var(--hfg) 72%, transparent); }
+  .hero h1 { font-size: clamp(64px, 10vw, 158px); line-height: .86; margin-top: 18px; font-variation-settings: "wdth" 75; letter-spacing: -.025em; color: var(--hfg); }
+  .hero h1 .nw { display: inline-block; white-space: nowrap; }
+  .hero h1 .nl { display: inline-block; }
+  .lead { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; max-width: 30em; margin-top: 22px; color: color-mix(in srgb, var(--hfg) 82%, transparent); }
   .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; align-items: center; }
-  .hero .btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
-  .hero .btn:hover { border-color: #fff; }
-  .hero .btn.primary { background: var(--lime); border-color: var(--lime); color: #000; }
-  .hero .btn.primary:hover { background: #fff; border-color: #fff; color: #000; }
-  .hero .icon-btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
-  .hero .icon-btn:hover { border-color: #fff; }
+  .hero .btn { background: transparent; color: var(--hfg); border-color: color-mix(in srgb, var(--hfg) 35%, transparent); }
+  .hero .btn:hover { border-color: var(--hfg); }
+  .hero .btn.primary { background: var(--hacc); border-color: var(--hacc); color: var(--hacc-fg); }
+  .hero .btn.primary:hover { background: var(--hfg); border-color: var(--hfg); color: var(--hbg); }
+  .hero .icon-btn { background: transparent; color: var(--hfg); border-color: color-mix(in srgb, var(--hfg) 35%, transparent); }
+  .hero .icon-btn:hover { border-color: var(--hfg); }
   .socials { display: flex; gap: 8px; align-items: center; }
+  .hero :focus-visible { outline-color: var(--hfg); }
 
-  .reel { position: relative; margin: clamp(32px, 4vw, 56px) 0 0; }
-  .reel video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: clamp(12px, 1.6vw, 22px); background: #000; outline: 1px solid rgba(255,255,255,.12); outline-offset: -1px; }
-  .reel-bar { display: flex; align-items: center; gap: 14px; margin-top: 14px; color: rgba(255,255,255,.7); font-size: 15px; }
-  .reel-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.3); background: transparent; color: #fff; font: 600 14px/1 var(--text); cursor: pointer; }
-  .reel-btn:hover { border-color: #fff; }
-  .reel-btn .i-play { display: none; }
-  .reel.paused .reel-btn .i-play { display: block; }
-  .reel.paused .reel-btn .i-pause { display: none; }
-  .reel-track { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.15); overflow: hidden; }
-  .reel-track i { display: block; height: 100%; width: 100%; background: var(--lime); transform-origin: 0 50%; transform: scaleX(0); }
-  @media (max-width: 600px) { .reel-bar .reel-note { display: none; } }
+  .hstage { margin: 0; }
+  .hstage svg { display: block; width: 100%; height: auto; max-height: calc(100svh - 300px); overflow: hidden; }
+  .hstage text { font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 76; }
+  .hstage .t-body { font-family: var(--text); font-weight: 600; font-variation-settings: normal; }
+  .hcap { min-height: 2.6em; margin-top: 10px; font-size: 17px; color: color-mix(in srgb, var(--hfg) 80%, transparent); }
+  .hcap a { color: var(--hfg); font-weight: 600; text-underline-offset: 3px; }
+  .sc { opacity: 0; }
+
+  .chapters { display: flex; align-items: center; gap: 14px; padding: 14px 0 22px; }
+  .chapters ol { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .chap { width: 100%; display: flex; flex-direction: column; gap: 8px; padding: 6px 0; background: none; border: 0; color: color-mix(in srgb, var(--hfg) 60%, transparent); font: 500 15px/1.2 var(--text); text-align: left; cursor: pointer; }
+  .chap[aria-current="true"], .chap:hover { color: var(--hfg); }
+  .chap .bar { display: block; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--hfg) 20%, transparent); overflow: hidden; }
+  .chap .bar i { display: block; height: 100%; background: var(--hacc); transform: scaleX(0); transform-origin: 0 50%; }
+  .hplay { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: transparent; color: var(--hfg); border: 1.5px solid color-mix(in srgb, var(--hfg) 35%, transparent); cursor: pointer; }
+  .hplay:hover { border-color: var(--hfg); }
+  .hplay .i-play { display: none; }
+  .hero.paused .hplay .i-play { display: block; }
+  .hero.paused .hplay .i-pause { display: none; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; align-items: start; }
+    .hstage { max-width: 520px; }
+    .hstage svg { max-height: 46svh; }
+  }
+  @media (max-width: 560px) {
+    .chap { font-size: 12.5px; }
+    .chapters ol { gap: 6px; }
+    .hcap { font-size: 15px; }
+  }
   .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* Index of problems: each line jumps to the case that solves it */
@@ -426,42 +455,94 @@
 </header>
 
 <main id="top">
-  <!-- ================= HERO: name, then an 18-second reel ================= -->
-  <section class="hero" id="hero">
-    <div class="wrap">
-      <div class="hero-head">
-        <div>
-          <div class="hero-top"><img src="assets/yousuf-headshot.jpg" onerror="this.onerror=null;this.src='assets/yousuf-ibrahim.jpg'" alt="" width="52" height="52"><p class="where">Software engineer from Chattogram, Bangladesh</p></div>
-          <h1>Yousuf Ibrahim</h1>
-        </div>
-        <div>
-          <p class="lead">I grew up in the port city between the hills and the Karnaphuli river. I build software by starting from the problem, one problem a day, 471 days in a row so far.</p>
-          <div class="ctas">
-            <a href="#work" class="btn primary">See the projects</a>
-            <a href="#contact" class="btn">Hire me</a>
-            <a href="Yousuf_Ibrahim_Resume.pdf" class="btn resume-link" download hidden><svg class="icon"><use href="#i-down"/></svg> Résumé</a>
-            <div class="socials">
-              <a class="icon-btn" href="https://github.com/yousuf-2004" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
-              <a class="icon-btn" href="https://www.linkedin.com/in/yousufibrahim-175735231" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
-              <a class="icon-btn" href="https://codeforces.com/profile/yousuf_25" target="_blank" rel="noopener" aria-label="Codeforces"><svg class="icon"><use href="#i-code"/></svg></a>
-              <a class="icon-btn" href="mailto:yousufibrahim8710@gmail.com" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
-            </div>
+  <!-- ================= HERO: a live motion sequence in five chapters ================= -->
+  <section class="hero" id="hero" aria-label="Introduction">
+    <div class="hwipe" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="hero-top"><img src="assets/yousuf-headshot.jpg" onerror="this.onerror=null;this.src='assets/yousuf-ibrahim.jpg'" alt="" width="52" height="52"><p class="where">Software engineer from Chattogram, Bangladesh</p></div>
+        <h1 id="heroName">Yousuf Ibrahim</h1>
+        <p class="lead">I build software by starting from the problem. One problem a day, 471 days in a row, and projects that each fix something specific.</p>
+        <div class="ctas">
+          <a href="#work" class="btn primary">See the projects</a>
+          <a href="#contact" class="btn">Hire me</a>
+          <a href="Yousuf_Ibrahim_Resume.pdf" class="btn resume-link" download hidden><svg class="icon"><use href="#i-down"/></svg> Résumé</a>
+          <div class="socials">
+            <a class="icon-btn" href="https://github.com/yousuf-2004" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+            <a class="icon-btn" href="https://www.linkedin.com/in/yousufibrahim-175735231" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+            <a class="icon-btn" href="https://codeforces.com/profile/yousuf_25" target="_blank" rel="noopener" aria-label="Codeforces"><svg class="icon"><use href="#i-code"/></svg></a>
+            <a class="icon-btn" href="mailto:yousufibrahim8710@gmail.com" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
           </div>
         </div>
       </div>
 
-      <figure class="reel" id="reel">
-        <video muted loop playsinline preload="metadata" poster="assets/hero-reel-poster.jpg" aria-describedby="reelText">
-          <source src="assets/hero-reel.webm" type="video/webm">
-          <source src="assets/hero-reel.mp4" type="video/mp4">
-        </video>
-        <figcaption class="reel-bar">
-          <button class="reel-btn" type="button" aria-label="Pause the reel"><svg class="icon i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg class="icon i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Pause</span></button>
-          <span class="reel-track" aria-hidden="true"><i></i></span>
-          <span class="reel-note">18 seconds, no sound</span>
-        </figcaption>
-        <div class="sr-only" id="reelText">An 18-second silent reel. Chattogram, between the hills and the river. One problem a day, 471 days in a row. EventHive API: two people, one seat, sold twice; with the row locked, sold once. BookHive: every book, found, on Read, Wishlist and Borrowed shelves. CP Archive: 829 solutions in one repo. Yousuf Ibrahim. Next: your team.</div>
+      <figure class="hstage">
+        <svg viewBox="0 0 600 500" aria-hidden="true">
+          <!-- City -->
+          <g class="sc sc0">
+            <circle class="sun" cx="390" cy="220" r="125" fill="#C6FF33"/>
+            <path class="hill" fill="#3A1380" d="M0 300 C80 250 160 235 240 262 C320 290 380 240 460 232 C530 226 570 250 600 246 V500 H0Z"/>
+            <path class="hill" fill="#5B24C2" d="M0 360 C90 325 180 320 270 345 C360 370 430 330 520 328 C560 327 585 335 600 332 V500 H0Z"/>
+            <path class="hill" fill="#7D39EB" d="M0 420 C120 398 230 404 330 418 C440 432 520 405 600 410 V500 H0Z"/>
+            <path class="river" fill="none" stroke="#C6FF33" stroke-width="7" stroke-linecap="round" d="M-10 462 C140 448 280 474 420 458 C500 449 560 460 610 454"/>
+          </g>
+          <!-- Streak -->
+          <g class="sc sc1">
+            <path class="stair" fill="none" stroke="#C6FF33" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"
+              d="M0 470 H70 V445 H130 V420 H190 V392 H250 V362 H310 V330 H370 V296 H430 V258 H490 V218 H550 V176 H600"/>
+            <text class="cnt" x="0" y="150" font-size="168" fill="currentColor">0</text>
+            <text class="t-body unit" x="4" y="196" font-size="24" fill="currentColor" opacity=".8">days in a row</text>
+          </g>
+          <!-- EventHive -->
+          <g class="sc sc2">
+            <g class="seat"><rect x="215" y="110" width="170" height="170" rx="26" fill="#FFFFFF"/><text class="seatn" x="300" y="236" font-size="120" text-anchor="middle" fill="#000">1</text></g>
+            <circle class="dot d1" cx="300" cy="-40" r="20" fill="#C6FF33"/>
+            <circle class="dot d2" cx="300" cy="540" r="20" fill="#C6FF33"/>
+            <g class="twice"><text x="300" y="380" font-size="64" text-anchor="middle" fill="currentColor">Sold twice.</text><rect class="strike" x="152" y="356" width="296" height="9" fill="currentColor"/></g>
+            <g class="once"><text x="300" y="380" font-size="64" text-anchor="middle" fill="#C6FF33">Sold once.</text></g>
+            <g class="lock"><path d="M281 76 V64 a19 19 0 0 1 38 0 V76" fill="none" stroke="#C6FF33" stroke-width="8"/><rect x="270" y="74" width="60" height="44" rx="9" fill="#C6FF33"/></g>
+          </g>
+          <!-- BookHive -->
+          <g class="sc sc3">
+            <g class="shelves" fill="#000" font-size="22">
+              <rect x="20" y="170" width="170" height="5"/><rect x="215" y="170" width="170" height="5"/><rect x="410" y="170" width="170" height="5"/>
+              <text class="t-body" x="20" y="158">Read</text><text class="t-body" x="215" y="158">Wishlist</text><text class="t-body" x="410" y="158">Borrowed</text>
+            </g>
+            <g class="bk"><rect width="170" height="42" rx="9" fill="#000"/><text class="t-body" x="14" y="28" font-size="18" fill="#fff">Clean Code</text></g>
+            <g class="bk"><rect width="170" height="42" rx="9" fill="#000"/><text class="t-body" x="14" y="28" font-size="18" fill="#fff">Sapiens</text></g>
+            <g class="bk"><rect width="170" height="42" rx="9" fill="#000"/><text class="t-body" x="14" y="28" font-size="18" fill="#fff">The Alchemist</text></g>
+            <g class="bk"><rect width="170" height="42" rx="9" fill="#7D39EB"/><text class="t-body" x="14" y="28" font-size="18" fill="#fff">Dune</text></g>
+            <g class="bk"><rect width="170" height="42" rx="9" fill="#7D39EB"/><text class="t-body" x="14" y="28" font-size="18" fill="#fff">SICP</text></g>
+            <g class="bk"><rect width="170" height="42" rx="9" fill="#fff" stroke="#000" stroke-width="2"/><text class="t-body" x="14" y="28" font-size="18" fill="#000">Atomic Habits</text></g>
+          </g>
+          <!-- Archive -->
+          <g class="sc sc4">
+            <g class="folder"><path d="M300 200 a14 14 0 0 1 14 -14 H420 l28 28 H586 a14 14 0 0 1 14 14 V436 a14 14 0 0 1 -14 14 H314 a14 14 0 0 1 -14 -14Z" fill="#000"/><rect x="326" y="262" width="248" height="9" rx="4.5" fill="#C6FF33"/></g>
+            <text class="cnt2" x="0" y="150" font-size="168" fill="currentColor">0</text>
+            <text class="t-body" x="4" y="196" font-size="24" fill="currentColor" opacity=".8">solutions, one repo</text>
+            <g class="pills t-body" font-size="20">
+              <g class="pl"><rect x="-62" y="-22" width="124" height="44" rx="22" fill="#000"/><text text-anchor="middle" y="7" fill="#fff" class="t-body">Codeforces</text></g>
+              <g class="pl"><rect x="-50" y="-22" width="100" height="44" rx="22" fill="#000"/><text text-anchor="middle" y="7" fill="#fff" class="t-body">AtCoder</text></g>
+              <g class="pl"><rect x="-38" y="-22" width="76" height="44" rx="22" fill="#000"/><text text-anchor="middle" y="7" fill="#fff" class="t-body">CSES</text></g>
+              <g class="pl"><rect x="-54" y="-22" width="108" height="44" rx="22" fill="#000"/><text text-anchor="middle" y="7" fill="#fff" class="t-body">LeetCode</text></g>
+              <g class="pl"><rect x="-50" y="-22" width="100" height="44" rx="22" fill="#000"/><text text-anchor="middle" y="7" fill="#fff" class="t-body">LightOJ</text></g>
+              <g class="pl"><rect x="-48" y="-22" width="96" height="44" rx="22" fill="#000"/><text text-anchor="middle" y="7" fill="#fff" class="t-body">VJudge</text></g>
+            </g>
+          </g>
+        </svg>
+        <figcaption class="hcap" id="heroCap">Chattogram, between the hills and the Karnaphuli river.</figcaption>
       </figure>
+    </div>
+
+    <div class="wrap chapters">
+      <ol aria-label="Chapters">
+        <li><button class="chap" type="button" aria-current="true">City<span class="bar"><i></i></span></button></li>
+        <li><button class="chap" type="button">Streak<span class="bar"><i></i></span></button></li>
+        <li><button class="chap" type="button">EventHive<span class="bar"><i></i></span></button></li>
+        <li><button class="chap" type="button">BookHive<span class="bar"><i></i></span></button></li>
+        <li><button class="chap" type="button">Archive<span class="bar"><i></i></span></button></li>
+      </ol>
+      <button class="hplay" type="button" aria-label="Pause the animation"><svg class="icon i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg class="icon i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
     </div>
   </section>
 
@@ -760,6 +841,7 @@
 
 <button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg class="icon"><use href="#i-up"/></svg></button>
 
+<script src="assets/gsap.min.js"></script>
 <script>
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
@@ -822,24 +904,146 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   links.forEach((a) => { const s = $(a.getAttribute('href')); if (s) spy.observe(s); });
 
-  /* Hero reel: plays muted while on screen; pausable; stays on its poster when reduced motion is set */
-  (function reel() {
-    const fig = $('#reel'), video = $('video', fig), btn = $('.reel-btn', fig), label = $('span', btn), bar = $('.reel-track i', fig);
-    let wanted = !reduceMotion;
-    const sync = () => {
-      const paused = video.paused;
-      fig.classList.toggle('paused', paused);
-      label.textContent = paused ? 'Play' : 'Pause';
-      btn.setAttribute('aria-label', paused ? 'Play the reel' : 'Pause the reel');
+  /* ============================================================
+     Hero: the name builds in, then five chapters play on a loop.
+     Each chapter wipes in its ground colour, plays a short scene,
+     holds, and hands over. Pauses off screen; still on reduced motion.
+     ============================================================ */
+  (function heroFilm() {
+    const hero = $('#hero');
+    if (!window.gsap || !hero) return;
+    const g = window.gsap;
+    const wipe = $('.hwipe', hero), cap = $('#heroCap'), playBtn = $('.hplay', hero);
+    const chaps = $$('.chap', hero), bars = chaps.map((c) => $('.bar i', c)), sc = $$('.sc', hero);
+    const CH = [
+      { bg: '#000000', fg: '#FFFFFF', acc: '#C6FF33', accFg: '#000000', cap: 'Chattogram, between the hills and the Karnaphuli river.' },
+      { bg: '#7D39EB', fg: '#FFFFFF', acc: '#C6FF33', accFg: '#000000', cap: 'One problem a day, 471 days in a row. <a href="#practice">See the record</a>' },
+      { bg: '#000000', fg: '#FFFFFF', acc: '#C6FF33', accFg: '#000000', cap: 'EventHive API: two people, one seat, sold once. <a href="#eventhive">How it works</a>' },
+      { bg: '#C6FF33', fg: '#000000', acc: '#000000', accFg: '#FFFFFF', cap: 'BookHive: every book on a shelf, and you know who borrowed it. <a href="#bookhive">How it works</a>' },
+      { bg: '#7D39EB', fg: '#FFFFFF', acc: '#C6FF33', accFg: '#000000', cap: 'CP Archive: 829 solutions from six judges, in one repo. <a href="#archive">How it works</a>' },
+    ];
+    const D = 5;          // seconds per chapter
+    const T = (i) => i * D;
+    const vars = (c) => ({ '--hbg': c.bg, '--hfg': c.fg, '--hacc': c.acc, '--hacc-fg': c.accFg });
+    let current = 0;
+
+    // Split the name into letters for the opening build
+    const name = $('#heroName');
+    name.innerHTML = name.textContent.trim().split(' ').map((w) => `<span class="nw">${[...w].map((ch) => `<span class="nl">${ch}</span>`).join('')}</span>`).join(' ');
+    name.setAttribute('aria-label', 'Yousuf Ibrahim');
+    $$('.nw', name).forEach((w) => w.setAttribute('aria-hidden', 'true'));
+
+    const setChapter = (i) => {
+      current = i;
+      chaps.forEach((c, k) => c.setAttribute('aria-current', k === i ? 'true' : 'false'));
+      cap.innerHTML = CH[i].cap;
     };
-    const tryPlay = () => { const p = video.play(); if (p && p.catch) p.catch(() => sync()); };
-    btn.addEventListener('click', () => { wanted = video.paused; wanted ? tryPlay() : video.pause(); });
-    video.addEventListener('play', sync); video.addEventListener('pause', sync);
-    video.addEventListener('timeupdate', () => { if (video.duration) bar.style.transform = `scaleX(${(video.currentTime / video.duration).toFixed(4)})`; });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { if (e.isIntersecting && wanted) tryPlay(); else if (!e.isIntersecting && !video.paused) video.pause(); }, { threshold: 0.25 }).observe(video);
-    } else if (wanted) tryPlay();
-    sync();
+
+    const tl = g.timeline({ paused: true, repeat: -1, defaults: { ease: 'power4.out' } });
+    g.set(hero, vars(CH[0]));
+
+    // hand-over into chapter i at time t
+    const handOver = (i, t, from) => {
+      tl.set(wipe, { backgroundColor: CH[i].bg, scaleX: 0, transformOrigin: '0% 50%' }, t)
+        .to(wipe, { scaleX: 1, duration: 0.6, ease: 'expo.inOut' }, t)
+        .to(sc[from], { opacity: 0, y: -16, duration: 0.3, ease: 'power2.in' }, t)
+        .to(hero, { ...vars(CH[i]), duration: 0.3, ease: 'none' }, t + 0.25)
+        .set(wipe, { scaleX: 0 }, t + 0.61)
+        .call(() => setChapter(i), null, t + 0.3);
+    };
+
+    // 0 · City
+    tl.call(() => setChapter(0), null, 0)
+      .set(sc[0], { opacity: 1, y: 0 }, 0)
+      .fromTo('.sc0 .hill', { y: 200 }, { y: 0, duration: 1.1, stagger: 0.12 }, 0.15)
+      .fromTo('.sc0 .sun', { y: 160, scale: 0.6, transformOrigin: '50% 50%' }, { y: 0, scale: 1, duration: 1.4, ease: 'expo.out' }, 0.3)
+      .fromTo('.sc0 .river', { attr: { 'stroke-dasharray': '0 900' } }, { attr: { 'stroke-dasharray': '900 0' }, duration: 1.2, ease: 'power2.inOut' }, 0.8);
+
+    // 1 · Streak
+    let t = T(1); handOver(1, t, 0);
+    tl.set(sc[1], { opacity: 1, y: 0 }, t + 0.4)
+      .fromTo('.sc1 .stair', { attr: { 'stroke-dasharray': '0 1600' } }, { attr: { 'stroke-dasharray': '1600 0' }, duration: 2, ease: 'power2.inOut' }, t + 0.5)
+      .fromTo('.sc1 .cnt', { textContent: 0 }, { textContent: 471, snap: { textContent: 1 }, duration: 1.8, ease: 'power2.out' }, t + 0.55)
+      .fromTo('.sc1 .unit', { opacity: 0, y: 10 }, { opacity: 0.8, y: 0, duration: 0.5 }, t + 0.9);
+
+    // 2 · EventHive
+    t = T(2); handOver(2, t, 1);
+    tl.set(sc[2], { opacity: 1, y: 0 }, t + 0.4)
+      .set('.sc2 .once, .sc2 .lock', { opacity: 0 }, t)
+      .set('.sc2 .seatn', { textContent: '1' }, t)
+      .set('.sc2 .seat rect', { fill: '#FFFFFF' }, t)
+      .fromTo('.sc2 .seat', { scale: 0, rotation: -10, transformOrigin: '50% 50%' }, { scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(1.8)' }, t + 0.45)
+      .fromTo('.sc2 .d1', { y: 0, scale: 1, transformOrigin: '50% 50%' }, { y: 235, duration: 0.5, ease: 'power3.in' }, t + 1.05)
+      .fromTo('.sc2 .d2', { y: 0, scale: 1, transformOrigin: '50% 50%' }, { y: -345, duration: 0.5, ease: 'power3.in' }, t + 1.05)
+      .to('.sc2 .dot', { scale: 0, duration: 0.15 }, t + 1.55)
+      .set('.sc2 .seatn', { textContent: '−1' }, t + 1.56)
+      .fromTo('.sc2 .seat', { scale: 1 }, { scale: 1.1, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out' }, t + 1.56)
+      .fromTo('.sc2 .twice', { opacity: 0, scale: 1.3, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.35 }, t + 1.75)
+      .fromTo('.sc2 .strike', { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.3, ease: 'power2.inOut' }, t + 2.15)
+      .to('.sc2 .twice', { opacity: 0, y: 14, duration: 0.3, ease: 'power2.in' }, t + 2.75)
+      .to('.sc2 .seat rect', { fill: '#C6FF33', duration: 0.3, ease: 'none' }, t + 2.8)
+      .set('.sc2 .seatn', { textContent: '0' }, t + 2.95)
+      .fromTo('.sc2 .once', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, t + 3.0)
+      .fromTo('.sc2 .lock', { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.5, ease: 'back.out(2)' }, t + 3.05);
+
+    // 3 · BookHive
+    t = T(3); handOver(3, t, 2);
+    const mess = [[60, 260, -14], [330, 330, 10], [120, 400, -6], [400, 240, 16], [250, 200, -18], [390, 420, 8]];
+    const shelf = [[20, 190], [20, 242], [20, 294], [215, 190], [215, 242], [410, 190]];
+    tl.set(sc[3], { opacity: 1, y: 0 }, t + 0.4)
+      .fromTo('.sc3 .shelves', { opacity: 0 }, { opacity: 1, duration: 0.4 }, t + 1.5);
+    $$('.sc3 .bk').forEach((b, k) => {
+      tl.fromTo(b, { x: mess[k][0] + 60, y: mess[k][1] - 50, rotation: mess[k][2] * 2, opacity: 0, transformOrigin: '50% 50%' },
+        { x: mess[k][0], y: mess[k][1], rotation: mess[k][2], opacity: 1, duration: 0.45, ease: 'back.out(1.6)' }, t + 0.45 + k * 0.08)
+        .to(b, { x: shelf[k][0], y: shelf[k][1], rotation: 0, duration: 0.6, ease: 'power3.inOut' }, t + 1.7 + k * 0.06);
+    });
+
+    // 4 · Archive
+    t = T(4); handOver(4, t, 3);
+    const spots = [[90, 300], [230, 260], [120, 380], [250, 440], [80, 460], [210, 340]];
+    tl.set(sc[4], { opacity: 1, y: 0 }, t + 0.4)
+      .fromTo('.sc4 .folder', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5 }, t + 0.45);
+    $$('.sc4 .pl').forEach((p, k) => {
+      tl.fromTo(p, { x: spots[k][0], y: spots[k][1], scale: 0, opacity: 1, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.4, ease: 'back.out(2)' }, t + 0.5 + k * 0.06)
+        .to(p, { x: 450, y: 330, scale: 0.2, opacity: 0, duration: 0.55, ease: 'power3.in' }, t + 1.45 + k * 0.08);
+    });
+    tl.fromTo('.sc4 .cnt2', { textContent: 0 }, { textContent: 829, snap: { textContent: 1 }, duration: 1.4, ease: 'power2.out' }, t + 1.5)
+      .fromTo('.sc4 .folder', { scale: 1, transformOrigin: '50% 100%' }, { scale: 1.06, duration: 0.15, yoyo: true, repeat: 1 }, t + 2.0);
+
+    // back to City so the loop is seamless
+    handOver(0, T(5), 4);
+
+    // progress bars
+    bars.forEach((b, k) => tl.fromTo(b, { scaleX: 0 }, { scaleX: 1, duration: D, ease: 'none' }, T(k)));
+    tl.set(bars, { scaleX: 0 }, T(5) + 0.6);
+
+    // controls
+    let userPaused = false, onScreen = true, ready = reduceMotion;
+    const sync = () => {
+      const p = tl.paused();
+      hero.classList.toggle('paused', p);
+      playBtn.setAttribute('aria-label', p ? 'Play the animation' : 'Pause the animation');
+    };
+    const run = () => { if (ready && !userPaused && onScreen && !document.hidden && !reduceMotion) tl.play(); else tl.pause(); sync(); };
+    const hold = (i) => T(i) + D - 0.6;     // a settled moment near the end of each chapter
+
+    chaps.forEach((c, i) => c.addEventListener('click', () => {
+      if (reduceMotion || userPaused) { tl.seek(hold(i), false); setChapter(i); }
+      else { tl.seek(T(i) + 0.01, false); setChapter(i); tl.play(); }
+      sync();
+    }));
+    playBtn.addEventListener('click', () => { userPaused = !tl.paused() ? true : false; if (!userPaused && reduceMotion) { tl.play(); sync(); return; } run(); });
+    document.addEventListener('visibilitychange', run);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }, { threshold: 0.2 }).observe(hero);
+
+    if (reduceMotion) {
+      tl.seek(hold(0), false); setChapter(0); sync();
+      return;
+    }
+    // opening: the name builds letter by letter, then the film starts
+    g.from('#heroName .nl', { yPercent: 105, opacity: 0, rotation: 6, duration: 0.9, ease: 'expo.out', stagger: 0.035, delay: 0.1 });
+    g.from('.hero-top, .hero .lead, .hero .ctas, .hstage, .chapters', { y: 18, opacity: 0, duration: 0.8, stagger: 0.08, delay: 0.45, ease: 'power3.out', onComplete: () => { ready = true; run(); } });
+    tl.pause(); sync();
   })();
 
   /* Résumé buttons only when the PDF exists */
