@@ -1,6 +1,6 @@
 # Yousuf Ibrahim Portfolio
 
-A personal portfolio website for Yousuf Ibrahim, a software engineer and competitive programmer. It's a fast, dependency-free single page in an editorial "Monolith" style: an orange-and-milk palette balanced 60/30/10, sections laid out like layers of rock, and a light/dark toggle.
+A personal portfolio website for Yousuf Ibrahim, a software engineer and competitive programmer. It's a fast, dependency-free single page that tells a story: an illustrated hero of Chattogram at dawn where a trail climbs the hills past life milestones, and project sections where each project acts out the problem it solves, then the fix.
 
 ## Overview
 
@@ -11,10 +11,17 @@ This project showcases:
 - Leadership timeline, education, contact details and resume link
 
 Design:
-- **Palette (60/30/10):** milk `#FBF6EC` as the dominant surface, warm ink `#231A14` as the secondary, and orange `#F26B1D` only as the accent. Dark mode swaps the first two.
-- **Type:** Moara for display and Athelas for text, with Playfair Display and Crimson Pro from Google Fonts as stand-ins where those fonts are not installed. To serve the real fonts, add licensed `.woff2` files with `@font-face` rules named `Moara` and `Athelas`.
+- **Palette:** black `#000000`, violet `#7D39EB`, lime `#C6FF33` and white `#FFFFFF`. Lime always marks a fix, violet is the brand colour, and one coral (`#D7264F` / `#FF5C7A`) marks a problem.
+- **Type:** Bricolage Grotesque (condensed) for headings, IBM Plex Sans for text, JetBrains Mono only inside code scenes, all from Google Fonts.
+- **Story hero:** a hand-drawn SVG landscape of Chattogram (hills, port cranes, a ship on the Karnaphuli). On load the lime sun rises, the hills settle, the trail draws itself and milestones appear (2014 joined Phulkuri Ashar, 2023 started CS at IIUC, 2000+ problems, next: your team). The layers move at different speeds on scroll and mouse movement.
+- **Problem → fix scenes:** each project has an animated stage that plays the problem first, then the fix:
+  - EventHive API: two people book the last seat; without a row lock it oversells, with `SELECT … FOR UPDATE` the second request waits and gets "sold out".
+  - BookHive: books scattered across apps are sorted onto Read, Wishlist and Borrowed shelves with a reading chart.
+  - CP Archive: solutions spread across six judges are gathered into one repository (829+).
+  - TypeScript Fundamentals: a runtime `TypeError` in JavaScript versus the same bug flagged by the type checker.
+  Visitors can switch between "Without the fix" and "With the fix" or replay.
 - Light/dark toggle that remembers the visitor's choice and follows the system setting by default
-- Scroll reveals and count-up numbers that respect `prefers-reduced-motion`
+- Every animation respects `prefers-reduced-motion` (the end state is shown instead)
 - Responsive from phones to wide desktops, with a mobile menu
 
 All CSS and JavaScript is embedded in `index.html`; the portrait lives in `assets/`.
@@ -25,7 +32,7 @@ All CSS and JavaScript is embedded in `index.html`; the portrait lives in `asset
 .
 ├── index.html
 ├── assets/
-│   ├── yousuf-headshot.jpg   (hero photo)
+│   ├── yousuf-headshot.jpg   (hero avatar)
 │   └── yousuf-ibrahim.jpg
 ├── LICENSE
 ├── README.md
