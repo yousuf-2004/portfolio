@@ -1,111 +1,45 @@
-# Yousuf Ibrahim Portfolio
+# Yousuf Ibrahim, portfolio
 
-A personal portfolio website for Yousuf Ibrahim, a software engineer and competitive programmer. It's a fast, dependency-free single page: the hero opens with an 18-second motion-graphics reel, and each project section acts out the problem it solves, then the fix.
+Personal site of Yousuf Ibrahim, CSE student at International Islamic University Chittagong (IIUC).
 
-## Overview
+**Concept: "Under load".** Every project is shown as problem → fix: a small animated scene plays what goes wrong without the fix, then what happens with it.
 
-This project showcases:
-- Personal introduction and background
-- Toolkit, projects (EventHive API, BookHive, CP archive) and competitive programming record
-- Live chess ratings from Chess.com and Lichess
-- Leadership timeline, education, contact details and resume link
+## Stack
 
-Design:
-- **Palette:** black `#000000`, violet `#7D39EB`, lime `#C6FF33` and white `#FFFFFF`. Lime always marks a fix, violet is the brand colour, and one coral (`#D7264F` / `#FF5C7A`) marks a problem.
-- **Type:** Bricolage Grotesque (condensed) for headings, IBM Plex Sans for text, JetBrains Mono only inside code scenes, all from Google Fonts.
-- **Hero reel:** an 18-second silent showreel (`assets/hero-reel.webm` / `.mp4`, poster `assets/hero-reel-poster.jpg`) in flat motion graphics and kinetic type: Chattogram between the hills and the river, one problem a day for 471 days, then the EventHive, BookHive and CP Archive fixes, ending on "Next: your team". It plays muted while on screen, has a pause button and progress bar, and stays on its poster for visitors who prefer reduced motion.
-- **Problem → fix scenes:** each project has an animated stage that plays the problem first, then the fix:
-  - EventHive API: two people book the last seat; without a row lock it oversells, with `SELECT … FOR UPDATE` the second request waits and gets "sold out".
-  - BookHive: books scattered across apps are sorted onto Read, Wishlist and Borrowed shelves with a reading chart.
-  - CP Archive: solutions spread across six judges are gathered into one repository (829+).
-  - TypeScript Fundamentals: a runtime `TypeError` in JavaScript versus the same bug flagged by the type checker.
-  Visitors can switch between "Without the fix" and "With the fix" or replay.
-- Light/dark toggle that remembers the visitor's choice and follows the system setting by default
-- Every animation respects `prefers-reduced-motion` (the end state is shown instead)
-- Responsive from phones to wide desktops, with a mobile menu
+React 19, TypeScript, Vite, Tailwind CSS 4, Motion for React, Lenis smooth scrolling, Lucide icons. Fonts are self-hosted through Fontsource: Bricolage Grotesque, IBM Plex Sans and JetBrains Mono.
 
-All CSS and JavaScript is embedded in `index.html`; images and the reel live in `assets/`.
-
-The reel's source is in `video/`, a [HyperFrames](https://hyperframes.heygen.com) composition (HTML + GSAP rendered frame by frame). To change it, edit `video/index.html`, then render and encode it for the web:
+## Run it
 
 ```bash
-cd video && npx hyperframes@0.10.56 render --quality delivery -o reel.mp4
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # type-check and build to dist/
+npm run preview    # serve the built site
 ```
 
-```bash
-ffmpeg -i video/reel.mp4 -an -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart assets/hero-reel.mp4
+## Structure
+
+```
+src/
+  data/        profile, skills, projects, journey   ← all content lives here
+  components/  Nav, Hero, About, Skills, Work, Journey, OffKeyboard, Contact, Footer,
+               Cursor, SmoothScroll, RevealText, SectionHead, CodeBlock, BrandIcons
+  scenes/      EventHiveScene, BookHiveScene, SkinScene, SceneFrame
+  hooks/       useScene (timed problem → fix steps), useActiveSection
+  styles.css   theme tokens (dark default, light option) and Tailwind setup
+public/        headshots, and the résumé PDF if you add one
 ```
 
-```bash
-ffmpeg -i video/reel.mp4 -an -c:v libvpx-vp9 -b:v 0 -crf 36 -row-mt 1 assets/hero-reel.webm
-```
+Content rules: every skill links to the repository that proves it, and nothing is listed without a source. To add a résumé, put `Yousuf_Ibrahim_Resume.pdf` in `public/`. The download button appears on its own.
 
-## Project Structure
+## Deploy
 
-```text
-.
-├── index.html
-├── assets/
-│   ├── hero-reel.webm / hero-reel.mp4 / hero-reel-poster.jpg
-│   ├── yousuf-headshot.jpg   (hero avatar)
-│   └── yousuf-ibrahim.jpg
-├── video/                    (source of the hero reel)
-├── LICENSE
-├── README.md
-└── .gitignore (if present in your repository)
-```
+`.github/workflows/deploy.yml` builds the site and publishes `dist/` to GitHub Pages on every push to `main`. One-time setup: **Settings → Pages → Source: GitHub Actions**.
 
-## Run locally
+Paths are relative (`base: './'`), so the same build also works on Netlify, Vercel or a custom domain.
 
-Because this is a static HTML site, you can open it directly in a browser:
+## Accessibility and motion
 
-```bash
-# From the project directory
-open index.html
-```
-
-Or serve it locally with a simple HTTP server:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then visit:
-
-```text
-http://localhost:8000
-```
-
-## Customize
-
-Edit `index.html` to update:
-- Name and title
-- Bio and statement
-- Education and experience
-- Projects and links
-- Contact information
-- Resume: add `Yousuf_Ibrahim_Resume.pdf` to the project root and the "Résumé" buttons appear automatically
-
-## Deployment
-
-This project can be deployed easily on:
-- GitHub Pages
-- Netlify
-- Vercel
-- any static hosting provider
-
-For GitHub Pages, publish the repository root or the project folder as a static site.
-
-## License
-
-This project is licensed under the MIT License. See the `LICENSE` file for details.
-
-## Author
-
-Yousuf Ibrahim
-
-## Contact
-
-- Email: yousufibrahim8710@gmail.com
-- GitHub: https://github.com/yousuf-2004
-- LinkedIn: https://www.linkedin.com/in/yousufibrahim-175735231
+- Respects `prefers-reduced-motion`: reveals are skipped, scenes show their final frame, and smooth scrolling and the cursor ring turn off.
+- Keyboard focus is visible, with a skip link. Tested with axe-core (WCAG 2 A/AA) in both themes.
+- Animations use transform and opacity only.
