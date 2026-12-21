@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque/wdth.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+/* Theme switches on <html data-theme>; dark is the default. */
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/* Palette. Violet is light, lime means "it works", nothing else. */
+:root,
+[data-theme='dark'] {
+  --bg: #000000;
+  --raised: #121014;
+  --line: #24202b;
+  --ink: #ffffff;
+  --ash: #8e8899;
+  --violet: #7d39eb;
+  --violet-text: #a77bff;
+  --lime: #c6ff33;
+  --lime-text: #c6ff33;
+  --bug: #ff5c7a;
+  --name: #16131b;
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: #ffffff;
+  --raised: #f4f1f8;
+  --line: #e4deec;
+  --ink: #000000;
+  --ash: #5d5768;
+  --violet: #7d39eb;
+  --violet-text: #6a2bd4;
+  --lime: #c6ff33;
+  --lime-text: #3f6b00;
+  --bug: #c8173f;
+  --name: #f0ebf6;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ash: var(--ash);
+  --color-violet: var(--violet);
+  --color-violet-text: var(--violet-text);
+  --color-lime: var(--lime);
+  --color-lime-text: var(--lime-text);
+  --color-bug: var(--bug);
+  --color-name: var(--name);
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--violet);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--violet-text);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-stretch: 78%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Film grain over the whole page: one fixed layer, no animation. */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme='light'] .grain::after {
+  opacity: 0.035;
+}
+
+/* Hero headline: the code layer shows only inside the cursor spotlight. */
+.spot-base {
+  -webkit-mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 50%) var(--my, 50%), transparent 55%, #000 100%);
+  mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 50%) var(--my, 50%), transparent 55%, #000 100%);
+}
+.spot-code {
+  -webkit-mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 50%) var(--my, 50%), #000 55%, transparent 100%);
+  mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 50%) var(--my, 50%), #000 55%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
